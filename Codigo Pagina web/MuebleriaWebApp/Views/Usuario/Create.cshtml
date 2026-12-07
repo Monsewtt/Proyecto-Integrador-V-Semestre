@@ -1,0 +1,221 @@
+
+@{
+    ViewData["Title"] = "Crear usuario";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crear usuario | Mueblería Home's</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f1e9;
+            font-family: 'Segoe UI', sans-serif;
+            color: #344638;
+        }
+
+        .contenedor {
+            max-width: 650px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .tarjeta {
+            background: white;
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.05);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 26px;
+        }
+
+        .subtitulo {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 13px;
+            margin: 18px 0 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd8cc;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+            color: #344638;
+        }
+
+        input:focus, select:focus {
+            border-color: #718174;
+        }
+
+        .aviso {
+            background: #f3f1e9;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #596957;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .error {
+            background: #f5e1e1;
+            color: #944444;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .acciones {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .guardar {
+            background: #344638;
+            color: white;
+        }
+
+        .guardar:hover {
+            background: #26372a;
+        }
+
+        .cancelar {
+            background: #eeeae1;
+            color: #526453;
+        }
+
+        .cancelar:hover {
+            background: #e3ded3;
+        }
+
+        @@media(max-width: 600px) {
+            .contenedor {
+                margin: 20px auto;
+            }
+
+            .tarjeta {
+                padding: 22px;
+            }
+
+            .acciones {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contenedor">
+        <div class="tarjeta">
+
+            <h1>Crear usuario</h1>
+
+            <div class="subtitulo">
+                Registra una nueva cuenta para el sistema
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="error">
+                    @ViewBag.Error
+                </div>
+            }
+
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+
+                <label>Empleado</label>
+
+                <select name="empleadoId"
+                        asp-items="ViewBag.Empleados"
+                        required>
+                    <option value="">Selecciona un empleado</option>
+                </select>
+
+                <label>Nombre de usuario</label>
+
+                <input type="text"
+                       name="nombreUsuario"
+                       maxlength="50"
+                       required
+                       autocomplete="username"
+                       placeholder="Ej. usuario123" />
+
+                <label>Contraseña</label>
+
+                <input type="password"
+                       name="contrasena"
+                       minlength="8"
+                       required
+                       autocomplete="new-password"
+                       placeholder="Mínimo 8 caracteres" />
+
+                <div class="aviso">
+                    <strong>Asignación de permisos</strong><br />
+                    La cuenta recibirá automáticamente el rol de
+                    <strong>Vendedor</strong>. El administrador podrá
+                    modificar el rol posteriormente desde el módulo
+                    de usuarios.
+                    <br /><br />
+                    La contraseña se almacenará mediante un hash.
+                </div>
+
+                <div class="acciones">
+
+                    <a asp-action="Index"
+                       class="btn cancelar">
+                        Cancelar
+                    </a>
+
+                    <button type="submit"
+                            class="btn guardar">
+                        Crear cuenta
+                    </button>
+
+                </div>
+            </form>
+
+        </div>
+    </div>
+</body>
+</html>

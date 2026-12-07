@@ -1,0 +1,655 @@
+
+@model IEnumerable<MuebleriaWebApp.Models.Venta>
+
+@{
+    ViewData["Title"] = "Gestión de ventas";
+    Layout = null;
+
+    var ventas = Model?.ToList() ?? new List<MuebleriaWebApp.Models.Venta>();
+
+    var totalVentas = ventas.Where(v => v.IsActive).Sum(v => v.Total);
+    var ventasActivas = ventas.Count(v => v.IsActive);
+    var ventasInactivas = ventas.Count(v => !v.IsActive);
+    var cantidadVentas = ventas.Count;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Gestión de ventas | Mueblería Home's</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f2eb;
+            color: #29352c;
+        }
+
+        .header {
+            background: #26382d;
+            color: #fff;
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+        }
+
+        .brand span {
+            color: #c6a878;
+        }
+
+        .header-subtitle {
+            font-size: 12px;
+            color: #d4d8d1;
+            margin-top: 5px;
+        }
+
+        .btn-volver {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            border: 1px solid #718174;
+            padding: 10px 17px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn-volver:hover {
+            background: #405646;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1450px;
+            margin: 38px auto;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 27px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #26382d;
+        }
+
+        .description {
+            color: #85877e;
+            font-size: 14px;
+            margin-top: 7px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 11px 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: #344b39;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #24362a;
+            transform: translateY(-2px);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 21px;
+            border-radius: 12px;
+            border: 1px solid #e9e4d9;
+            box-shadow: 0 3px 12px rgba(40, 50, 40, .035);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #85877e;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 25px;
+            font-weight: 700;
+            color: #304535;
+        }
+
+        .stat-card small {
+            display: block;
+            margin-top: 6px;
+            font-size: 11px;
+            color: #99998f;
+        }
+
+        .table-container {
+            background: white;
+            border: 1px solid #e9e4d9;
+            border-radius: 13px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(40, 50, 40, .04);
+        }
+
+        .table-header {
+            padding: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #eeeae2;
+        }
+
+        .table-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #304535;
+        }
+
+        .search-box {
+            width: 270px;
+            max-width: 100%;
+            padding: 10px 13px;
+            border: 1px solid #deded5;
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .search-box:focus {
+            border-color: #647b68;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th {
+            background: #f7f5ef;
+            color: #777c70;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            text-align: left;
+            padding: 15px 17px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 17px;
+            border-bottom: 1px solid #f0eee8;
+            font-size: 13px;
+            color: #555c52;
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background: #fbfaf7;
+        }
+
+        .id {
+            color: #9b8868;
+            font-weight: 700;
+        }
+
+        .person-name {
+            font-weight: 600;
+            color: #344638;
+        }
+
+        .secondary {
+            font-size: 11px;
+            color: #99998f;
+            margin-top: 4px;
+        }
+
+        .amount {
+            font-weight: 700;
+            color: #344b39;
+            white-space: nowrap;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .active {
+            background: #e5efe5;
+            color: #426c48;
+        }
+
+        .inactive {
+            background: #f4e7e3;
+            color: #a15b4d;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 7px 10px;
+            border-radius: 7px;
+            border: none;
+            text-decoration: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            transition: .2s;
+            white-space: nowrap;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(.95);
+        }
+
+        .edit {
+            background: #e9edf2;
+            color: #4c627a;
+        }
+
+        .details {
+            background: #eeeae0;
+            color: #796747;
+        }
+
+        .delete {
+            background: #f4e7e3;
+            color: #a15b4d;
+        }
+
+        .toggle {
+            background: #e5efe5;
+            color: #426c48;
+        }
+
+        .toggle-off {
+            background: #f4e7e3;
+            color: #a15b4d;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 55px 20px;
+            color: #92958a;
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .empty h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: #465648;
+            margin-bottom: 7px;
+        }
+
+        .empty p {
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .alert {
+            padding: 14px 18px;
+            background: #e5efe5;
+            border: 1px solid #cbdcc9;
+            color: #426c48;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .alert-error {
+            background: #f4e7e3;
+            border-color: #e8cbc4;
+            color: #a15b4d;
+        }
+
+        .footer {
+            text-align: center;
+            color: #a0a094;
+            font-size: 11px;
+            padding: 28px 0;
+        }
+
+        @@media (max-width: 900px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @@media (max-width: 550px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <div class="brand">Mueblería <span>Home's</span></div>
+            <div class="header-subtitle">Sistema de gestión administrativa</div>
+        </div>
+
+        <a asp-controller="Panel" asp-action="Index" class="btn-volver">
+            ← Volver al panel
+        </a>
+    </header>
+
+    <main class="container">
+
+        <div class="page-heading">
+            <div>
+                <h1>Gestión de ventas</h1>
+                <p class="description">
+                    Consulta y administra las ventas registradas en el sistema.
+                </p>
+            </div>
+
+            <a asp-controller="Venta" asp-action="Create" class="btn btn-primary">
+                ＋ Nueva venta
+            </a>
+        </div>
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert">
+                ✓ @TempData["Mensaje"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-error">
+                ⚠ @TempData["Error"]
+            </div>
+        }
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-label">Total de ventas registradas</div>
+                <div class="stat-value">@cantidadVentas</div>
+                <small>Registros en el sistema</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Ventas activas</div>
+                <div class="stat-value">@ventasActivas</div>
+                <small>Ventas habilitadas</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Ventas inactivas</div>
+                <div class="stat-value">@ventasInactivas</div>
+                <small>Ventas dadas de baja</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Importe de ventas activas</div>
+                <div class="stat-value" style="font-size:21px;">
+                    @totalVentas.ToString("C2")
+                </div>
+                <small>Suma de ventas activas</small>
+            </div>
+
+        </section>
+
+        <section class="table-container">
+
+            <div class="table-header">
+                <h2>Listado de ventas</h2>
+
+                <input type="text"
+                       id="buscador"
+                       class="search-box"
+                       placeholder="Buscar venta, cliente o sucursal..." />
+            </div>
+
+            <div class="table-scroll">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Empleado</th>
+                            <th>Sucursal</th>
+                            <th>Fecha</th>
+                            <th>Subtotal</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Registro</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaVentas">
+
+                        @if (ventas.Any())
+                        {
+                            @foreach (var item in ventas)
+                            {
+                                var nombreCliente =
+                                    item.Cliente?.ClienteNavigation == null
+                                    ? "Cliente no disponible"
+                                    : item.Cliente.ClienteNavigation.Nombre + " " +
+                                      item.Cliente.ClienteNavigation.ApellidoPaterno;
+
+                                var nombreEmpleado =
+                                    item.Empleado?.EmpleadoNavigation == null
+                                    ? "Empleado no disponible"
+                                    : item.Empleado.EmpleadoNavigation.Nombre + " " +
+                                      item.Empleado.EmpleadoNavigation.ApellidoPaterno;
+
+                                <tr>
+                                    <td class="id">#@item.VentaId</td>
+
+                                    <td>
+                                        <div class="person-name">@nombreCliente</div>
+                                    </td>
+
+                                    <td>
+                                        <div class="person-name">@nombreEmpleado</div>
+                                    </td>
+
+                                    <td>
+                                        @(item.Sucursal?.Nombre ?? "No disponible")
+                                    </td>
+
+                                    <td>
+                                        @item.FechaVenta.ToString("dd/MM/yyyy")
+                                    </td>
+
+                                    <td>
+                                        @item.Subtotal.ToString("C2")
+                                    </td>
+
+                                    <td class="amount">
+                                        @item.Total.ToString("C2")
+                                    </td>
+
+                                    <td>
+                                        <span class="status @(item.IsActive ? "active" : "inactive")">
+                                            @(item.IsActive ? "Activa" : "Inactiva")
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @item.Estado
+                                    </td>
+
+                                    <td>
+                                        <div class="actions">
+
+                                            <a asp-controller="Venta"
+                                               asp-action="Edit"
+                                               asp-route-ventaid="@item.VentaId"
+                                               class="action-btn edit">
+                                                Editar
+                                            </a>
+
+                                            <a asp-controller="Venta"
+                                               asp-action="Details"
+                                               asp-route-ventaid="@item.VentaId"
+                                               class="action-btn details">
+                                                Ver
+                                            </a>
+
+                                            <form asp-controller="Venta"
+                                                  asp-action="CambiarEstado"
+                                                  asp-route-ventaid="@item.VentaId"
+                                                  method="post"
+                                                  style="display:inline;">
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit"
+                                                        class="action-btn @(item.IsActive ? "toggle-off" : "toggle")">
+                                                    @(item.IsActive ? "Desactivar" : "Activar")
+                                                </button>
+                                            </form>
+
+                                            <a asp-controller="Venta"
+                                               asp-action="Delete"
+                                               asp-route-ventaid="@item.VentaId"
+                                               class="action-btn delete">
+                                                Baja
+                                            </a>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="10">
+                                    <div class="empty">
+                                        <div class="empty-icon">🧾</div>
+                                        <h3>No hay ventas registradas</h3>
+                                        <p>Cuando registres una venta, aparecerá en este listado.</p>
+
+                                        <a asp-controller="Venta"
+                                           asp-action="Create"
+                                           class="btn btn-primary">
+                                            ＋ Registrar primera venta
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+        <footer class="footer">
+            Mueblería Home's · Sistema de gestión de ventas
+        </footer>
+
+    </main>
+
+    <script>
+        const buscador = document.getElementById("buscador");
+        const filas = document.querySelectorAll("#tablaVentas tr");
+
+        buscador.addEventListener("input", function () {
+            const texto = this.value.toLowerCase();
+
+            filas.forEach(fila => {
+                fila.style.display = fila.innerText.toLowerCase().includes(texto)
+                    ? ""
+                    : "none";
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,576 @@
+
+@model MuebleriaWebApp.Models.Compra
+
+@{
+    ViewData["Title"] = "Detalles de compra";
+    Layout = null;
+
+    var detalles = Model.DetalleCompras?
+        .Where(d => d.IsActive)
+        .ToList() ?? new List<MuebleriaWebApp.Models.DetalleCompra>();
+
+    var estadoClase = Model.Estado switch
+    {
+        "Pendiente" => "status-pendiente",
+        "En proceso" => "status-proceso",
+        "Recibida" => "status-recibida",
+        "Cancelada" => "status-cancelada",
+        _ => "status-default"
+    };
+
+    var cantidadProductos = detalles.Sum(d => d.Cantidad);
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detalles de compra | Mueblería Home's</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f2eb;
+            color: #303b32;
+        }
+
+        header {
+            background: #26382d;
+            padding: 22px 5%;
+        }
+
+        .brand {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+        }
+
+        .brand span {
+            color: #c6a878;
+        }
+
+        .subtitle {
+            color: #d5d9d2;
+            font-size: 11px;
+            margin-top: 3px;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 38px auto;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 27px;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+            color: #26382d;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 7px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .description {
+            color: #85877f;
+            font-size: 13px;
+        }
+
+        .purchase-id {
+            display: inline-block;
+            background: #e9eee7;
+            color: #526550;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid #e9e4d9;
+            border-radius: 13px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px #26382d08;
+        }
+
+        .section-description {
+            color: #99998f;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .info-item {
+            border-bottom: 1px solid #f0eee8;
+            padding-bottom: 13px;
+        }
+
+        .info-label {
+            display: block;
+            color: #92938a;
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .info-value {
+            color: #39443b;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status-pendiente {
+            background: #f5eddc;
+            color: #96733b;
+        }
+
+        .status-proceso {
+            background: #e6edf4;
+            color: #52718e;
+        }
+
+        .status-recibida {
+            background: #e5efe5;
+            color: #527052;
+        }
+
+        .status-cancelada {
+            background: #f4e7e3;
+            color: #a45e52;
+        }
+
+        .status-default {
+            background: #efeee9;
+            color: #77776f;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        thead {
+            background: #f7f5ef;
+        }
+
+        th {
+            color: #777b70;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            font-weight: 700;
+            text-align: left;
+            padding: 15px 17px;
+        }
+
+        td {
+            padding: 16px 17px;
+            border-bottom: 1px solid #f0eee8;
+            font-size: 12px;
+            color: #555d54;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #fcfbf8;
+        }
+
+        .product-name {
+            color: #374439;
+            font-weight: 700;
+        }
+
+        .secondary-text {
+            color: #99998f;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .amount {
+            color: #26382d;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .totals {
+            margin: 22px 0 0 auto;
+            max-width: 350px;
+            padding: 19px;
+            border-radius: 10px;
+            background: #f7f5ef;
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 8px 0;
+            color: #73786e;
+            font-size: 13px;
+        }
+
+        .total-line strong {
+            color: #374439;
+        }
+
+        .total-final {
+            border-top: 1px solid #e1ddd3;
+            margin-top: 8px;
+            padding-top: 15px;
+            font-size: 17px;
+            color: #26382d;
+            font-weight: 700;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .summary-item {
+            background: #f7f5ef;
+            border: 1px solid #eeeae2;
+            padding: 17px;
+            border-radius: 10px;
+        }
+
+        .summary-label {
+            color: #92938a;
+            font-size: 11px;
+            margin-bottom: 7px;
+        }
+
+        .summary-value {
+            color: #26382d;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 20px;
+            color: #99998f;
+            font-size: 13px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 11px 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: #26382d;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3b5543;
+        }
+
+        .btn-light {
+            background: #eee9de;
+            color: #536052;
+        }
+
+        .btn-light:hover {
+            background: #e4ddce;
+        }
+
+        .btn-edit {
+            background: #e8eff5;
+            color: #52718e;
+        }
+
+        .btn-edit:hover {
+            background: #d8e4ef;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        @@media (max-width: 650px) {
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .section-card {
+                padding: 18px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .totals {
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">Mueblería <span>Home's</span></div>
+    <div class="subtitle">GESTIÓN Y ADMINISTRACIÓN</div>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <div>
+            <span class="purchase-id">Compra #@Model.CompraId</span>
+            <h1>Detalles de compra</h1>
+            <p class="description">
+                Consulta toda la información de esta operación.
+            </p>
+        </div>
+
+        <span class="status @estadoClase">
+            @Model.Estado
+        </span>
+    </div>
+
+    <section class="section-card">
+        <h2>Información general</h2>
+        <p class="section-description">
+            Datos principales de la compra registrada.
+        </p>
+
+        <div class="info-grid">
+
+            <div class="info-item">
+                <span class="info-label">Proveedor</span>
+                <span class="info-value">
+                    @(Model.Proveedor?.Nombre ?? "No disponible")
+                </span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Empleado responsable</span>
+                <span class="info-value">
+                    @(
+                        Model.Empleado?.EmpleadoNavigation != null
+                        ? Model.Empleado.EmpleadoNavigation.Nombre + " " +
+                          Model.Empleado.EmpleadoNavigation.ApellidoPaterno + " " +
+                          Model.Empleado.EmpleadoNavigation.ApellidoMaterno
+                        : "No disponible"
+                    )
+                </span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Almacén de destino</span>
+                <span class="info-value">
+                    @(Model.Almacen?.Nombre ?? "No disponible")
+                </span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Fecha de compra</span>
+                <span class="info-value">
+                    @Model.FechaCompra.ToString("dd/MM/yyyy HH:mm")
+                </span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Entrega estimada</span>
+                <span class="info-value">
+                    @(Model.FechaEntregaEstimada?.ToString("dd/MM/yyyy") ?? "Sin fecha asignada")
+                </span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Estado</span>
+                <span class="info-value">
+                    <span class="status @estadoClase">@Model.Estado</span>
+                </span>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section-card">
+        <h2>Productos adquiridos</h2>
+        <p class="section-description">
+            Detalle de las variantes y cantidades incluidas en esta compra.
+        </p>
+
+        <div class="summary-grid">
+            <div class="summary-item">
+                <div class="summary-label">Productos diferentes</div>
+                <div class="summary-value">@detalles.Count</div>
+            </div>
+
+            <div class="summary-item">
+                <div class="summary-label">Unidades adquiridas</div>
+                <div class="summary-value">@cantidadProductos</div>
+            </div>
+        </div>
+
+        @if (detalles.Any())
+        {
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>SKU</th>
+                            <th>Cantidad</th>
+                            <th>Precio unitario</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var detalle in detalles)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="product-name">
+                                        @(detalle.Variante?.Producto?.Nombre ?? "Producto no disponible")
+                                    </div>
+                                </td>
+
+                                <td>
+                                    @(detalle.Variante?.Sku ?? "Sin SKU")
+                                </td>
+
+                                <td>
+                                    @detalle.Cantidad
+                                </td>
+
+                                <td>
+                                    @detalle.PrecioUnitario.ToString("C2")
+                                </td>
+
+                                <td>
+                                    <span class="amount">
+                                        @detalle.Subtotal.ToString("C2")
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="empty">
+                Esta compra no tiene productos activos registrados.
+            </div>
+        }
+
+        <div class="totals">
+            <div class="total-line">
+                <span>Subtotal</span>
+                <strong>@Model.Subtotal.ToString("C2")</strong>
+            </div>
+
+            <div class="total-line">
+                <span>Impuesto</span>
+                <strong>@((Model.Impuesto ?? 0).ToString("C2"))</strong>
+            </div>
+
+            <div class="total-line total-final">
+                <span>Total</span>
+                <strong>@Model.Total.ToString("C2")</strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="actions">
+        <a asp-action="Index" class="btn btn-light">
+            ← Volver a compras
+        </a>
+
+        <a asp-action="Edit"
+           asp-route-compraid="@Model.CompraId"
+           class="btn btn-edit">
+            ✎ Editar compra
+        </a>
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,672 @@
+
+@model MuebleriaWebApp.ViewModels.CompraViewModel
+
+@{
+    ViewData["Title"] = "Editar compra";
+    Layout = null;
+
+    var variantes = ViewBag.Variantes as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Editar compra | Mueblería Home's</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f2eb;
+            color: #303b32;
+        }
+
+        header {
+            background: #26382d;
+            padding: 22px 5%;
+        }
+
+        .brand {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+        }
+
+        .brand span {
+            color: #c6a878;
+        }
+
+        .subtitle {
+            color: #d5d9d2;
+            font-size: 11px;
+            margin-top: 3px;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 38px auto;
+        }
+
+        .heading {
+            margin-bottom: 27px;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+            color: #26382d;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 7px;
+        }
+
+        .description {
+            color: #85877f;
+            font-size: 13px;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid #e9e4d9;
+            border-radius: 13px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px #26382d08;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .section-description {
+            color: #99998f;
+            font-size: 12px;
+            margin-bottom: 23px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 19px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .field label {
+            color: #4b554b;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #e2ded4;
+            border-radius: 8px;
+            background: white;
+            color: #39443b;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: .2s;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: #8b9b87;
+            box-shadow: 0 0 0 3px #8b9b871c;
+        }
+
+        .text-danger {
+            color: #b45d52;
+            font-size: 11px;
+        }
+
+        .validation-summary {
+            background: #f8eae7;
+            border: 1px solid #efd2cc;
+            color: #9e5148;
+            border-radius: 8px;
+            padding: 13px 16px;
+            margin-bottom: 18px;
+            font-size: 12px;
+        }
+
+        .validation-summary:empty {
+            display: none;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 17px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 11px 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: #26382d;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3b5543;
+        }
+
+        .btn-light {
+            background: #eee9de;
+            color: #536052;
+        }
+
+        .btn-light:hover {
+            background: #e4ddce;
+        }
+
+        .btn-add {
+            background: #e5efe5;
+            color: #527052;
+        }
+
+        .btn-add:hover {
+            background: #d7e7d7;
+        }
+
+        .btn-remove {
+            background: #f5e8e5;
+            color: #a45e52;
+            padding: 9px 12px;
+        }
+
+        .btn-remove:hover {
+            background: #efd8d3;
+        }
+
+        .product-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr auto;
+            align-items: end;
+            gap: 12px;
+            padding: 17px;
+            border: 1px solid #eeeae2;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            background: #fdfcf9;
+        }
+
+        .product-subtotal {
+            font-size: 13px;
+            font-weight: 700;
+            color: #26382d;
+            background: #f2f0e9;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            min-height: 42px;
+        }
+
+        .totals {
+            margin-left: auto;
+            max-width: 360px;
+            padding: 19px;
+            border-radius: 10px;
+            background: #f7f5ef;
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 8px 0;
+            color: #73786e;
+            font-size: 13px;
+        }
+
+        .total-line strong {
+            color: #374439;
+        }
+
+        .total-final {
+            border-top: 1px solid #e1ddd3;
+            margin-top: 8px;
+            padding-top: 15px;
+            font-size: 17px;
+            color: #26382d;
+            font-weight: 700;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .info-id {
+            display: inline-block;
+            background: #e9eee7;
+            color: #526550;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        @@media (max-width: 850px) {
+            .product-row {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .product-row .field:first-child,
+            .product-row .remove-container {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @@media (max-width: 600px) {
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-card {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .product-row {
+                grid-template-columns: 1fr;
+            }
+
+            .product-row .field:first-child,
+            .product-row .remove-container {
+                grid-column: auto;
+            }
+
+            .totals {
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">Mueblería <span>Home's</span></div>
+    <div class="subtitle">GESTIÓN Y ADMINISTRACIÓN</div>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <span class="info-id">Compra #@Model.CompraId</span>
+        <h1>Editar compra</h1>
+        <p class="description">
+            Modifica la información de la compra y actualiza sus productos.
+        </p>
+    </div>
+
+    <form asp-action="Edit"
+          asp-controller="Compra"
+          asp-route-compraid="@Model.CompraId"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="CompraId" />
+
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <section class="section-card">
+            <h2 class="section-title">Información general</h2>
+            <p class="section-description">
+                Actualiza los datos del proveedor, responsable y almacén.
+            </p>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label asp-for="ProveedorId">Proveedor</label>
+                    <select asp-for="ProveedorId" asp-items="ViewBag.Proveedores">
+                        <option value="">Selecciona un proveedor</option>
+                    </select>
+                    <span asp-validation-for="ProveedorId" class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="EmpleadoId">Empleado responsable</label>
+                    <select asp-for="EmpleadoId" asp-items="ViewBag.Empleados">
+                        <option value="">Selecciona un empleado</option>
+                    </select>
+                    <span asp-validation-for="EmpleadoId" class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="AlmacenId">Almacén de destino</label>
+                    <select asp-for="AlmacenId" asp-items="ViewBag.Almacenes">
+                        <option value="">Selecciona un almacén</option>
+                    </select>
+                    <span asp-validation-for="AlmacenId" class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Estado">Estado de la compra</label>
+                    <select asp-for="Estado" asp-items="ViewBag.Estados"></select>
+                    <span asp-validation-for="Estado" class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="FechaCompra">Fecha de compra</label>
+                    <input asp-for="FechaCompra"
+                           type="datetime-local"
+                           value="@Model.FechaCompra.ToString("yyyy-MM-ddTHH:mm")" />
+                    <span asp-validation-for="FechaCompra" class="text-danger"></span>
+                </div>
+
+                <div class="field">
+                    <label asp-for="FechaEntregaEstimada">Fecha estimada de entrega</label>
+                    <input asp-for="FechaEntregaEstimada" type="date" />
+                    <span asp-validation-for="FechaEntregaEstimada" class="text-danger"></span>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section-card">
+
+            <div class="product-header">
+                <div>
+                    <h2 class="section-title">Productos de la compra</h2>
+                    <p class="section-description" style="margin-bottom:0;">
+                        Agrega, modifica o quita las variantes de esta compra.
+                    </p>
+                </div>
+
+                <button type="button" class="btn btn-add" id="addProduct">
+                    + Agregar producto
+                </button>
+            </div>
+
+            <div id="productsContainer">
+
+                @if (Model.Detalles != null && Model.Detalles.Any())
+                {
+                    for (int i = 0; i < Model.Detalles.Count; i++)
+                    {
+                        <div class="product-row">
+
+                            <div class="field">
+                                <label>Variante / SKU</label>
+                                <select name="Detalles[@i].VarianteId" class="variant-select">
+                                    <option value="">Selecciona una variante</option>
+
+                                    @foreach (var variante in variantes ?? new Microsoft.AspNetCore.Mvc.Rendering.SelectList(Enumerable.Empty<object>()))
+                                    {
+                                        <option value="@variante.Value"
+                                                selected="@(variante.Value == Model.Detalles[i].VarianteId.ToString())">
+                                            @variante.Text
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label>Cantidad</label>
+                                <input name="Detalles[@i].Cantidad"
+                                       type="number"
+                                       min="1"
+                                       value="@Model.Detalles[i].Cantidad"
+                                       class="quantity-input" />
+                            </div>
+
+                            <div class="field">
+                                <label>Precio unitario</label>
+                                <input name="Detalles[@i].PrecioUnitario"
+                                       type="number"
+                                       min="0.01"
+                                       step="0.01"
+                                       value="@Model.Detalles[i].PrecioUnitario.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                                       class="price-input" />
+                            </div>
+
+                            <div class="field">
+                                <label>Subtotal</label>
+                                <div class="product-subtotal">$0.00</div>
+                            </div>
+
+                            <div class="remove-container">
+                                <button type="button"
+                                        class="btn btn-remove remove-product"
+                                        title="Quitar producto">
+                                    ✕
+                                </button>
+                            </div>
+
+                        </div>
+                    }
+                }
+
+            </div>
+
+            <span asp-validation-for="Detalles" class="text-danger"></span>
+
+        </section>
+
+        <section class="section-card">
+            <h2 class="section-title">Resumen de compra</h2>
+            <p class="section-description">
+                Revisa los importes antes de guardar los cambios.
+            </p>
+
+            <div class="form-grid" style="margin-bottom:20px;">
+                <div class="field">
+                    <label asp-for="Impuesto">Impuesto</label>
+                    <input asp-for="Impuesto"
+                           type="number"
+                           min="0"
+                           step="0.01"
+                           id="taxInput" />
+                    <span asp-validation-for="Impuesto" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="totals">
+                <div class="total-line">
+                    <span>Subtotal</span>
+                    <strong id="subtotalDisplay">$0.00</strong>
+                </div>
+
+                <div class="total-line">
+                    <span>Impuesto</span>
+                    <strong id="taxDisplay">$0.00</strong>
+                </div>
+
+                <div class="total-line total-final">
+                    <span>Total</span>
+                    <strong id="totalDisplay">$0.00</strong>
+                </div>
+            </div>
+        </section>
+
+        <div class="form-actions">
+            <a asp-action="Index" class="btn btn-light">
+                Cancelar
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                Guardar cambios
+            </button>
+        </div>
+
+    </form>
+
+</main>
+
+<script>
+    const container = document.getElementById('productsContainer');
+    const addButton = document.getElementById('addProduct');
+    const taxInput = document.getElementById('taxInput');
+
+    const variantOptions = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+        (variantes ?? new Microsoft.AspNetCore.Mvc.Rendering.SelectList(Enumerable.Empty<object>()))
+        .Select(v => new { value = v.Value, text = v.Text })
+    ));
+
+    function formatMoney(value) {
+        return new Intl.NumberFormat('es-MX', {
+            style: 'currency',
+            currency: 'MXN'
+        }).format(value);
+    }
+
+    function updateIndexes() {
+        container.querySelectorAll('.product-row').forEach((row, index) => {
+            row.querySelector('.variant-select').name = `Detalles[${index}].VarianteId`;
+            row.querySelector('.quantity-input').name = `Detalles[${index}].Cantidad`;
+            row.querySelector('.price-input').name = `Detalles[${index}].PrecioUnitario`;
+        });
+    }
+
+    function updateTotals() {
+        let subtotal = 0;
+
+        container.querySelectorAll('.product-row').forEach(row => {
+            const quantity = parseFloat(row.querySelector('.quantity-input').value) || 0;
+            const price = parseFloat(row.querySelector('.price-input').value) || 0;
+
+            const rowSubtotal = quantity * price;
+            subtotal += rowSubtotal;
+
+            row.querySelector('.product-subtotal').textContent = formatMoney(rowSubtotal);
+        });
+
+        const tax = Math.max(0, parseFloat(taxInput.value) || 0);
+        const total = subtotal + tax;
+
+        document.getElementById('subtotalDisplay').textContent = formatMoney(subtotal);
+        document.getElementById('taxDisplay').textContent = formatMoney(tax);
+        document.getElementById('totalDisplay').textContent = formatMoney(total);
+    }
+
+    function createProductRow() {
+        const row = document.createElement('div');
+        row.className = 'product-row';
+
+        const options = variantOptions.map(v =>
+            `<option value="${v.value}">${v.text}</option>`
+        ).join('');
+
+        row.innerHTML = `
+            <div class="field">
+                <label>Variante / SKU</label>
+                <select class="variant-select">
+                    <option value="">Selecciona una variante</option>
+                    ${options}
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Cantidad</label>
+                <input type="number" min="1" value="1" class="quantity-input" />
+            </div>
+
+            <div class="field">
+                <label>Precio unitario</label>
+                <input type="number" min="0.01" step="0.01" value="0.00" class="price-input" />
+            </div>
+
+            <div class="field">
+                <label>Subtotal</label>
+                <div class="product-subtotal">$0.00</div>
+            </div>
+
+            <div class="remove-container">
+                <button type="button" class="btn btn-remove remove-product" title="Quitar producto">✕</button>
+            </div>
+        `;
+
+        container.appendChild(row);
+        updateIndexes();
+        updateTotals();
+    }
+
+    addButton.addEventListener('click', createProductRow);
+
+    container.addEventListener('input', event => {
+        if (event.target.matches('.quantity-input, .price-input')) {
+            updateTotals();
+        }
+    });
+
+    taxInput.addEventListener('input', updateTotals);
+
+    container.addEventListener('click', event => {
+        const button = event.target.closest('.remove-product');
+
+        if (!button) return;
+
+        const rows = container.querySelectorAll('.product-row');
+
+        if (rows.length <= 1) {
+            alert('La compra debe tener al menos un producto.');
+            return;
+        }
+
+        button.closest('.product-row').remove();
+        updateIndexes();
+        updateTotals();
+    });
+
+    updateIndexes();
+    updateTotals();
+</script>
+
+</body>
+</html>

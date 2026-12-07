@@ -1,0 +1,138 @@
+@model MuebleriaWebApp.Models.Persona
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Persona</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Nombre" class="control-label"></label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ApellidoPaterno" class="control-label"></label>
+                <input asp-for="ApellidoPaterno" class="form-control" />
+                <span asp-validation-for="ApellidoPaterno" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ApellidoMaterno" class="control-label"></label>
+                <input asp-for="ApellidoMaterno" class="form-control" />
+                <span asp-validation-for="ApellidoMaterno" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Telefono" class="control-label"></label>
+                <input asp-for="Telefono" class="form-control" />
+                <span asp-validation-for="Telefono" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Correo" class="control-label"></label>
+                <input asp-for="Correo" class="form-control" />
+                <span asp-validation-for="Correo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FechaNacimiento" class="control-label"></label>
+                <input asp-for="FechaNacimiento" class="form-control" />
+                <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FechaRegistro" class="control-label"></label>
+                <input asp-for="FechaRegistro" class="form-control" />
+                <span asp-validation-for="FechaRegistro" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IdUserCreate" class="control-label"></label>
+                <input asp-for="IdUserCreate" class="form-control" />
+                <span asp-validation-for="IdUserCreate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DateCreate" class="control-label"></label>
+                <input asp-for="DateCreate" class="form-control" />
+                <span asp-validation-for="DateCreate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IdUserUpdate" class="control-label"></label>
+                <input asp-for="IdUserUpdate" class="form-control" />
+                <span asp-validation-for="IdUserUpdate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DateUpdate" class="control-label"></label>
+                <input asp-for="DateUpdate" class="form-control" />
+                <span asp-validation-for="DateUpdate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IdUserDelete" class="control-label"></label>
+                <input asp-for="IdUserDelete" class="form-control" />
+                <span asp-validation-for="IdUserDelete" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DateDelete" class="control-label"></label>
+                <input asp-for="DateDelete" class="form-control" />
+                <span asp-validation-for="DateDelete" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IsActive" class="control-label"></label>
+                <input asp-for="IsActive" class="form-check-input" />
+                <span asp-validation-for="IsActive" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Cliente" class="control-label"></label>
+                <input asp-for="Cliente" class="form-control" />
+                <span asp-validation-for="Cliente" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Empleado" class="control-label"></label>
+                <input asp-for="Empleado" class="form-control" />
+                <span asp-validation-for="Empleado" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IdUserCreateNavigation" class="control-label"></label>
+                <input asp-for="IdUserCreateNavigation" class="form-control" />
+                <span asp-validation-for="IdUserCreateNavigation" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IdUserDeleteNavigation" class="control-label"></label>
+                <input asp-for="IdUserDeleteNavigation" class="form-control" />
+                <span asp-validation-for="IdUserDeleteNavigation" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IdUserUpdateNavigation" class="control-label"></label>
+                <input asp-for="IdUserUpdateNavigation" class="form-control" />
+                <span asp-validation-for="IdUserUpdateNavigation" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>

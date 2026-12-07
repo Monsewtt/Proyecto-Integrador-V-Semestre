@@ -1,0 +1,303 @@
+
+@model MuebleriaWebApp.Models.Empleado
+
+@{
+    ViewData["Title"] = "Detalles del empleado";
+    Layout = null;
+
+    var nombreCompleto = $"{Model.EmpleadoNavigation?.Nombre} {Model.EmpleadoNavigation?.ApellidoPaterno} {Model.EmpleadoNavigation?.ApellidoMaterno}".Trim();
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detalles del empleado | Mueblería Home's</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 20px;
+            font-family: Arial, sans-serif;
+            background: #f5f2eb;
+            color: #243d32;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.08);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            color: #243d32;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 28px;
+        }
+
+        h3 {
+            margin-top: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8e3d8;
+            color: #345b45;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .detail {
+            padding: 13px;
+            background: #f8f7f3;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail label {
+            display: block;
+            color: #777;
+            font-size: 12px;
+            margin-bottom: 7px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .detail p {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .active {
+            background: #dcefe1;
+            color: #24613a;
+        }
+
+        .inactive {
+            background: #f5dddd;
+            color: #9b2929;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #345b45;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e8e3d8;
+            color: #243d32;
+        }
+
+        .empty {
+            color: #999;
+            font-weight: normal;
+        }
+
+        @@media (max-width: 650px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <h1>Detalles del empleado</h1>
+        <p class="subtitle">Información general y laboral del empleado registrado.</p>
+
+        <h3>Información personal</h3>
+
+        <div class="details-grid">
+            <div class="detail">
+                <label>Nombre completo</label>
+                <p>@(string.IsNullOrWhiteSpace(nombreCompleto) ? "No registrado" : nombreCompleto)</p>
+            </div>
+
+            <div class="detail">
+                <label>Teléfono</label>
+                <p>@(Model.EmpleadoNavigation?.Telefono ?? "No registrado")</p>
+            </div>
+
+            <div class="detail">
+                <label>Correo electrónico</label>
+                <p>@(Model.EmpleadoNavigation?.Correo ?? "No registrado")</p>
+            </div>
+
+            <div class="detail">
+                <label>Fecha de nacimiento</label>
+                <p>
+                    @(Model.EmpleadoNavigation?.FechaNacimiento?.ToString("dd/MM/yyyy") ?? "No registrada")
+                </p>
+            </div>
+        </div>
+
+        <h3>Información laboral</h3>
+
+        <div class="details-grid">
+            <div class="detail">
+                <label>Identificador del empleado</label>
+                <p>@Model.EmpleadoId</p>
+            </div>
+
+            <div class="detail">
+                <label>Sucursal</label>
+                <p>@(Model.Sucursal?.Nombre ?? "No registrada")</p>
+            </div>
+
+            <div class="detail">
+                <label>Departamento</label>
+                <p>@(Model.Departamento?.Nombre ?? "No registrado")</p>
+            </div>
+
+            <div class="detail">
+                <label>Puesto</label>
+                <p>@(Model.Puesto?.Nombre ?? "No registrado")</p>
+            </div>
+
+            <div class="detail">
+                <label>Fecha de contratación</label>
+                <p>@Model.FechaContratacion.ToString("dd/MM/yyyy")</p>
+            </div>
+
+            <div class="detail">
+                <label>Salario</label>
+                <p>@Model.Salario.ToString("C2")</p>
+            </div>
+
+            <div class="detail">
+                <label>Estado laboral</label>
+                <p>@(Model.Estado ?? "No registrado")</p>
+            </div>
+
+            <div class="detail">
+                <label>Disponibilidad en el sistema</label>
+                <p>
+                    @if (Model.IsActive)
+                    {
+                        <span class="status active">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="status inactive">Inactivo</span>
+                    }
+                </p>
+            </div>
+        </div>
+
+        <h3>Registro de auditoría del empleado</h3>
+
+        <div class="details-grid">
+            <div class="detail">
+                <label>Usuario que creó el registro</label>
+                <p>@(Model.IdUserCreateNavigation?.NombreUsuario ?? "No registrado")</p>
+            </div>
+
+            <div class="detail">
+                <label>Fecha de creación</label>
+                <p>@Model.DateCreate.ToString("dd/MM/yyyy HH:mm:ss")</p>
+            </div>
+
+            <div class="detail">
+                <label>Usuario que realizó la última modificación</label>
+                <p>@(Model.IdUserUpdateNavigation?.NombreUsuario ?? "No registrado")</p>
+            </div>
+
+            <div class="detail">
+                <label>Fecha de modificación</label>
+                <p>@(Model.DateUpdate?.ToString("dd/MM/yyyy HH:mm:ss") ?? "Sin modificaciones")</p>
+            </div>
+
+            <div class="detail">
+                <label>Usuario que dio de baja el registro</label>
+                <p>@(Model.IdUserDeleteNavigation?.NombreUsuario ?? "No registrado")</p>
+            </div>
+
+            <div class="detail">
+                <label>Fecha de baja</label>
+                <p>@(Model.DateDelete?.ToString("dd/MM/yyyy HH:mm:ss") ?? "Sin baja registrada")</p>
+            </div>
+        </div>
+
+        <h3>Auditoría de los datos personales</h3>
+
+        <div class="details-grid">
+            <div class="detail">
+                <label>Fecha de registro personal</label>
+                <p>@(Model.EmpleadoNavigation?.FechaRegistro?.ToString("dd/MM/yyyy HH:mm:ss") ?? "No registrada")</p>
+            </div>
+
+            <div class="detail">
+                <label>Estado de los datos personales</label>
+                <p>@(Model.EmpleadoNavigation?.IsActive == true ? "Activo" : "Inactivo")</p>
+            </div>
+
+            <div class="detail">
+                <label>Fecha de creación</label>
+                <p>@(Model.EmpleadoNavigation?.DateCreate.ToString("dd/MM/yyyy HH:mm:ss") ?? "No registrada")</p>
+            </div>
+
+            <div class="detail">
+                <label>Última modificación</label>
+                <p>@(Model.EmpleadoNavigation?.DateUpdate?.ToString("dd/MM/yyyy HH:mm:ss") ?? "Sin modificaciones")</p>
+            </div>
+
+            <div class="detail">
+                <label>Fecha de baja</label>
+                <p>@(Model.EmpleadoNavigation?.DateDelete?.ToString("dd/MM/yyyy HH:mm:ss") ?? "Sin baja registrada")</p>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <a asp-action="Index" class="btn btn-secondary">Volver</a>
+            <a asp-action="Edit"
+               asp-route-empleadoid="@Model.EmpleadoId"
+               class="btn btn-primary">Editar empleado</a>
+        </div>
+    </main>
+</body>
+</html>

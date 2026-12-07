@@ -1,0 +1,492 @@
+@* Vista: Views/Productos/Details.cshtml *@
+@model MuebleriaWebApp.Models.Producto
+
+@{
+    ViewData["Title"] = "Detalles del producto";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detalles del producto | Muebleria Home's</title>
+
+    <style>
+            :root {
+                --verde: #263c32;
+                --verde-claro: #3f5b49;
+                --beige: #f5f1e8;
+                --crema: #fffdf8;
+                --madera: #a47b55;
+                --texto: #343a32;
+                --gris: #85877e;
+                --borde: #e8e1d5;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family: 'Segoe UI', sans-serif;
+                background: var(--beige);
+                color: var(--texto);
+                min-height: 100vh;
+            }
+
+            .barra-superior {
+                background: var(--verde);
+                color: white;
+                padding: 20px 7%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .logo {
+                font-family: Georgia, serif;
+                font-size: 25px;
+                letter-spacing: 1px;
+            }
+
+                .logo span {
+                    color: #d4b58b;
+                }
+
+            .barra-superior small {
+                color: #d9dfd8;
+                letter-spacing: 1px;
+            }
+
+            .contenedor {
+                max-width: 1050px;
+                margin: 45px auto;
+                padding: 0 22px;
+            }
+
+            .encabezado {
+                margin-bottom: 25px;
+            }
+
+                .encabezado .etiqueta {
+                    color: var(--madera);
+                    font-size: 12px;
+                    font-weight: 700;
+                    letter-spacing: 2px;
+                    text-transform: uppercase;
+                }
+
+                .encabezado h1 {
+                    font-family: Georgia, serif;
+                    font-size: 34px;
+                    color: var(--verde);
+                    margin: 8px 0;
+                }
+
+                .encabezado p {
+                    color: var(--gris);
+                    font-size: 14px;
+                }
+
+            .tarjeta {
+                background: var(--crema);
+                border: 1px solid var(--borde);
+                border-radius: 15px;
+                overflow: hidden;
+                box-shadow: 0 8px 25px rgba(45, 54, 42, .06);
+            }
+
+            .tarjeta-superior {
+                background: #eee8dc;
+                padding: 28px 32px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 20px;
+            }
+
+                .tarjeta-superior h2 {
+                    font-family: Georgia, serif;
+                    font-size: 25px;
+                    color: var(--verde);
+                    margin-bottom: 7px;
+                }
+
+                .tarjeta-superior p {
+                    color: #77776d;
+                    font-size: 13px;
+                }
+
+            .estado {
+                padding: 9px 16px;
+                border-radius: 30px;
+                font-size: 12px;
+                font-weight: 700;
+                white-space: nowrap;
+            }
+
+            .activo {
+                background: #dcebdc;
+                color: #315d39;
+            }
+
+            .inactivo {
+                background: #f3dddd;
+                color: #963d3d;
+            }
+
+            .contenido {
+                padding: 32px;
+            }
+
+            .seccion {
+                margin-bottom: 32px;
+            }
+
+                .seccion h3 {
+                    color: var(--verde);
+                    font-size: 15px;
+                    margin-bottom: 18px;
+                    padding-bottom: 11px;
+                    border-bottom: 1px solid var(--borde);
+                    letter-spacing: .5px;
+                }
+
+            .rejilla {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+            }
+
+            .campo {
+                min-width: 0;
+            }
+
+                .campo.completo {
+                    grid-column: 1 / -1;
+                }
+
+                .campo label {
+                    display: block;
+                    color: var(--gris);
+                    font-size: 11px;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    margin-bottom: 7px;
+                }
+
+            .valor {
+                color: var(--texto);
+                font-size: 15px;
+                font-weight: 600;
+                overflow-wrap: anywhere;
+            }
+
+            .precio {
+                color: var(--verde-claro);
+                font-family: Georgia, serif;
+                font-size: 24px;
+            }
+
+            .descripcion {
+                background: #f7f4ed;
+                border-radius: 9px;
+                padding: 15px;
+                line-height: 1.6;
+                font-weight: 400;
+                white-space: pre-wrap;
+            }
+
+            .auditoria {
+                background: #f8f6f1;
+                border-radius: 10px;
+                padding: 20px;
+            }
+
+                .auditoria .valor {
+                    font-size: 13px;
+                }
+
+            .acciones {
+                display: flex;
+                justify-content: flex-end;
+                gap: 12px;
+                margin-top: 25px;
+                flex-wrap: wrap;
+            }
+
+            .boton {
+                text-decoration: none;
+                padding: 12px 23px;
+                border-radius: 7px;
+                font-size: 13px;
+                font-weight: 600;
+                transition: .2s;
+                display: inline-block;
+            }
+
+            .boton-volver {
+                border: 1px solid #c9c2b5;
+                color: var(--texto);
+                background: transparent;
+            }
+
+                .boton-volver:hover {
+                    background: #e9e3d8;
+                }
+
+            .boton-editar {
+                background: var(--verde);
+                color: white;
+            }
+
+                .boton-editar:hover {
+                    background: var(--verde-claro);
+                }
+
+            footer {
+                text-align: center;
+                padding: 25px;
+                color: #929186;
+                font-size: 11px;
+            }
+
+            @@media (max-width: 650px) {
+                .barra-superior {
+                    padding: 18px 22px;
+                }
+
+                    .barra-superior small {
+                        display: none;
+                    }
+
+                .contenedor {
+                    margin: 30px auto;
+                }
+
+                .encabezado h1 {
+                    font-size: 28px;
+                }
+
+                .tarjeta-superior,
+                .contenido {
+                    padding: 22px;
+                }
+
+                .rejilla {
+                    grid-template-columns: 1fr;
+                }
+
+                .campo.completo {
+                    grid-column: auto;
+                }
+
+                .acciones {
+                    flex-direction: column-reverse;
+                }
+
+                .boton {
+                    text-align: center;
+                }
+            }
+    </style>
+
+</head>
+
+<body>
+
+    <header class="barra-superior">
+        <div class="logo">Muebleria<span>Home's</span></div>
+        <small>ADMINISTRACIÓN · PRODUCTOS</small>
+    </header>
+
+    <main class="contenedor">
+
+        <div class="encabezado">
+            <div class="etiqueta">Catálogo de productos</div>
+            <h1>Detalles del producto</h1>
+            <p>Consulta la información y características del producto registrado.</p>
+        </div>
+
+        <section class="tarjeta">
+
+            <div class="tarjeta-superior">
+                <div>
+                    <h2>@Model.Nombre</h2>
+                    <p>Identificador de producto: #@Model.ProductoId</p>
+                </div>
+
+                <span class="estado @(Model.IsActive ? "activo" : "inactivo")">
+                    @(Model.IsActive ? "Activo" : "Inactivo")
+                </span>
+            </div>
+
+            <div class="contenido">
+
+                <section class="seccion">
+                    <h3>Información general</h3>
+
+                    <div class="rejilla">
+                        <div class="campo">
+                            <label>Nombre del producto</label>
+                            <div class="valor">@Model.Nombre</div>
+                        </div>
+
+                        <div class="campo">
+                            <label>Estado</label>
+                            <div class="valor">@Model.Estado</div>
+                        </div>
+
+                        <div class="campo">
+                            <label>Categoría</label>
+                            <div class="valor">
+                                @(Model.Categoria?.Nombre ?? "No disponible")
+                            </div>
+                        </div>
+
+                        <div class="campo">
+                            <label>Subcategoría</label>
+                            <div class="valor">
+                                @(Model.Subcategoria?.Nombre ?? "Sin subcategoría")
+                            </div>
+                        </div>
+
+                        <div class="campo">
+                            <label>Marca</label>
+                            <div class="valor">
+                                @(Model.Marca?.Nombre ?? "No disponible")
+                            </div>
+                        </div>
+
+                        <div class="campo">
+                            <label>Modelo</label>
+                            <div class="valor">
+                                @(Model.Modelo?.Nombre ?? "Sin modelo")
+                            </div>
+                        </div>
+
+                        <div class="campo completo">
+                            <label>Descripción</label>
+                            <div class="valor descripcion">
+                                @(string.IsNullOrWhiteSpace(Model.Descripcion)
+                                    ? "Sin descripción registrada."
+                                    : Model.Descripcion)
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="seccion">
+                    <h3>Información comercial</h3>
+
+                    <div class="rejilla">
+                        <div class="campo">
+                            <label>Precio de venta</label>
+                            <div class="valor precio">
+                                @($"{Model.PrecioVenta:C2}")
+                            </div>
+                        </div>
+
+                        <div class="campo">
+                            <label>Costo de compra</label>
+                            <div class="valor">
+                                @($"{Model.CostoCompra:C2}")
+                            </div>
+                        </div>
+
+                        <div class="campo">
+                            <label>Garantía</label>
+                            <div class="valor">
+                                @(Model.GarantiaMeses.HasValue
+                                    ? $"{Model.GarantiaMeses} meses"
+                                    : "No especificada")
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="seccion">
+                    <h3>Registro y auditoría</h3>
+
+                    <div class="auditoria">
+                        <div class="rejilla">
+
+                            <div class="campo">
+                                <label>Usuario de creación</label>
+                                <div class="valor">
+                                    @(Model.IdUserCreate?.ToString() ?? "No registrado")
+                                </div>
+                            </div>
+
+                            <div class="campo">
+                                <label>Fecha de creación</label>
+                                <div class="valor">
+                                    @Model.DateCreate.ToString("dd/MM/yyyy HH:mm")
+                                </div>
+                            </div>
+
+                            <div class="campo">
+                                <label>Usuario de última modificación</label>
+                                <div class="valor">
+                                    @(Model.IdUserUpdate?.ToString() ?? "Sin modificaciones")
+                                </div>
+                            </div>
+<div class="campo">
+    <label>Fecha de modificación</label>
+    <div class="valor">
+        @(Model.DateUpdate.HasValue
+            ? Model.DateUpdate.Value.ToString("dd/MM/yyyy HH:mm")
+            : "Sin modificaciones")
+    </div>
+</div>
+
+<div class="campo">
+    <label>Usuario de eliminación</label>
+    <div class="valor">
+        @(Model.IdUserDelete?.ToString() ?? "No registrado")
+    </div>
+</div>
+
+<div class="campo">
+    <label>Fecha de eliminación</label>
+    <div class="valor">
+        @(Model.DateDelete.HasValue
+            ? Model.DateDelete.Value.ToString("dd/MM/yyyy HH:mm")
+            : "No eliminado")
+    </div>
+</div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <div class="acciones">
+                    <a asp-action="Index" class="boton boton-volver">
+                        Volver al catálogo
+                    </a>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.ProductoId"
+                       class="boton boton-editar">
+                        Editar producto
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Muebleria Home's · Sistema de gestión de muebles
+    </footer>
+
+</body>
+</html>

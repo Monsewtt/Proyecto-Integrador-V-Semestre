@@ -1,0 +1,16 @@
+﻿DICCIONARIO DE DATOS — Detalle_Envio,,,,,,,,,
+Relaciona los productos o partidas con un envío.,,,,,,,,,
+"Las descripciones funcionales son propuestas inferidas de los nombres y estructura de los campos; confirmar reglas de cálculo, catálogos y validaciones con el negocio.",,,,,,,,,
+,,,,,,,,,
+Campo,Tipo de dato,Longitud / precisión,Permite NULL,Clave / restricción,IDENTITY,Valor predeterminado,Referencia (FK),Descripción funcional propuesta,Observaciones
+detalle_envio_id,INT,—,No,PK,"Sí (1,1)",—,—,Identificador relacionado con detalle envio; revisar la relación indicada en claves foráneas.,Validar con reglas del negocio
+envio_id,INT,—,No,FK,No,—,dbo.Envios.envio_id,Identificador relacionado con envio; revisar la relación indicada en claves foráneas.,Validar con reglas del negocio
+detalle_venta_id,INT,—,No,FK,No,—,dbo.Detalle_Venta.detalle_venta_id,Identificador relacionado con detalle venta; revisar la relación indicada en claves foráneas.,Validar con reglas del negocio
+cantidad,INT,—,No,—,No,—,—,Cantidad de unidades relacionadas con la operación.,
+idUserCreate,INT,—,Sí,FK,No,—,dbo.Usuarios.usuario_id,Usuario que registró inicialmente el registro.,
+dateCreate,DATETIMEOFFSET,0,No,—,No,—,—,Fecha y hora en que se creó el registro.,
+idUserUpdate,INT,—,Sí,FK,No,—,dbo.Usuarios.usuario_id,Usuario que realizó la última modificación del registro.,
+dateUpdate,DATETIMEOFFSET,0,Sí,—,No,—,—,Fecha y hora de la última modificación.,
+idUserDelete,INT,—,Sí,FK,No,—,dbo.Usuarios.usuario_id,Usuario que realizó la baja lógica del registro.,
+dateDelete,DATETIMEOFFSET,0,Sí,—,No,—,—,Fecha y hora en que se realizó la baja lógica.,
+isActive,BIT,—,No,—,No,—,—,Indica si el registro se encuentra activo (1) o dado de baja lógicamente (0).,

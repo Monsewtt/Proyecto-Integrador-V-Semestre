@@ -1,0 +1,395 @@
+
+@model MuebleriaWebApp.Models.Venta
+
+@{
+    ViewData["Title"] = "Desactivar venta";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Desactivar venta | Mueblería Home's</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f2eb;
+            color: #29352c;
+        }
+
+        .header {
+            background: #26382d;
+            color: white;
+            padding: 24px 5%;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+        }
+
+        .brand span {
+            color: #c6a878;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #d4d8d1;
+            margin-top: 5px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 760px;
+            margin: 45px auto;
+        }
+
+        .back {
+            display: inline-block;
+            color: #657565;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .back:hover {
+            color: #26382d;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e9e4d9;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(40, 50, 40, .045);
+        }
+
+        .card-header {
+            background: #344b39;
+            color: white;
+            padding: 28px 32px;
+        }
+
+        .card-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .card-header p {
+            color: #d8dfd7;
+            font-size: 13px;
+        }
+
+        .content {
+            padding: 32px;
+        }
+
+        .warning {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            background: #fbf3e7;
+            border: 1px solid #ead9bb;
+            border-left: 4px solid #c49b5d;
+            padding: 17px;
+            border-radius: 8px;
+            margin-bottom: 28px;
+        }
+
+        .warning-icon {
+            font-size: 22px;
+        }
+
+        .warning strong {
+            display: block;
+            color: #80633d;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .warning p {
+            color: #88785f;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            color: #344b39;
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eeeae2;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-bottom: 28px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .info-label {
+            font-size: 11px;
+            color: #99978c;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            font-weight: 700;
+        }
+
+        .info-value {
+            font-size: 14px;
+            color: #39483b;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .total-box {
+            background: #f6f4ee;
+            border: 1px solid #eeeae0;
+            border-radius: 10px;
+            padding: 19px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .total-box span {
+            color: #777568;
+            font-size: 13px;
+        }
+
+        .total-box strong {
+            color: #344b39;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-top: 23px;
+            border-top: 1px solid #eeeae2;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 21px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn-danger {
+            background: #a65e50;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #8e4c40;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #eeeae0;
+            color: #71654e;
+        }
+
+        .btn-secondary:hover {
+            background: #e5dfd1;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px 0;
+            font-size: 11px;
+            color: #a0a094;
+        }
+
+        @@media(max-width: 600px) {
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .content {
+                padding: 22px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-header {
+                padding: 23px;
+            }
+
+            .total-box {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 9px;
+            }
+
+            .buttons {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">Mueblería <span>Home's</span></div>
+        <div class="subtitle">Sistema de gestión administrativa</div>
+    </header>
+
+    <main class="container">
+
+        <a asp-controller="Venta" asp-action="Index" class="back">
+            ← Volver al listado de ventas
+        </a>
+
+        <section class="card">
+
+            <div class="card-header">
+                <h1>Desactivar venta</h1>
+                <p>Confirma si deseas desactivar este registro.</p>
+            </div>
+
+            <div class="content">
+
+                <div class="warning">
+                    <div class="warning-icon">⚠</div>
+                    <div>
+                        <strong>¿Estás segura de realizar esta acción?</strong>
+                        <p>
+                            La venta dejará de aparecer entre los registros activos.
+                            No se eliminará físicamente de la base de datos.
+                        </p>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Información de la venta</h2>
+
+                <div class="info-grid">
+
+                    <div class="info-item">
+                        <span class="info-label">Número de venta</span>
+                        <span class="info-value">#@Model.VentaId</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Fecha de venta</span>
+                        <span class="info-value">
+                            @Model.FechaVenta.ToString("dd/MM/yyyy HH:mm")
+                        </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Cliente</span>
+                        <span class="info-value">
+                            @(Model.Cliente?.ClienteNavigation?.Nombre ?? "Sin cliente")
+                            @(Model.Cliente?.ClienteNavigation?.ApellidoPaterno ?? "")
+                            @(Model.Cliente?.ClienteNavigation?.ApellidoMaterno ?? "")
+                        </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Empleado</span>
+                        <span class="info-value">
+                            @(Model.Empleado?.EmpleadoNavigation?.Nombre ?? "Sin empleado")
+                            @(Model.Empleado?.EmpleadoNavigation?.ApellidoPaterno ?? "")
+                            @(Model.Empleado?.EmpleadoNavigation?.ApellidoMaterno ?? "")
+                        </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Sucursal</span>
+                        <span class="info-value">
+                            @(Model.Sucursal?.Nombre ?? "Sin sucursal")
+                        </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Estado de la venta</span>
+                        <span class="info-value">@Model.Estado</span>
+                    </div>
+
+                </div>
+
+                <div class="total-box">
+                    <span>Total de la venta</span>
+                    <strong>@Model.Total.ToString("C2")</strong>
+                </div>
+
+                <form asp-controller="Venta"
+                      asp-action="Delete"
+                      asp-route-ventaid="@Model.VentaId"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" asp-for="VentaId" />
+
+                    <div class="buttons">
+
+                        <a asp-controller="Venta"
+                           asp-action="Index"
+                           class="btn btn-secondary">
+                            Cancelar
+                        </a>
+
+                        <button type="submit" class="btn btn-danger">
+                            Confirmar desactivación
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </section>
+
+        <footer class="footer">
+            Mueblería Home's · Sistema de gestión de ventas
+        </footer>
+
+    </main>
+
+</body>
+</html>

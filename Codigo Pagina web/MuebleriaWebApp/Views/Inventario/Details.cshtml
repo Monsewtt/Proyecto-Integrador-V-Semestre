@@ -1,0 +1,419 @@
+
+@model MuebleriaWebApp.Models.Inventario
+
+@{
+    ViewData["Title"] = "Detalles del inventario";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Detalles del inventario | Muebleria Home's</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f2eb;
+            color: #26382e;
+        }
+
+        .header {
+            background: #243d32;
+            color: white;
+            padding: 23px 5%;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .details-card {
+            background: white;
+            border-radius: 15px;
+            padding: 32px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+        }
+
+        .details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .details-header h2 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .details-header p {
+            color: #777;
+            margin: 7px 0 0;
+            font-size: 14px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status.active {
+            background: #e3f1e5;
+            color: #347348;
+        }
+
+        .status.inactive {
+            background: #f8e7e3;
+            color: #a64d42;
+        }
+
+        .section-title {
+            font-size: 17px;
+            color: #345b45;
+            border-bottom: 1px solid #e8e5dc;
+            padding-bottom: 10px;
+            margin: 28px 0 18px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .detail-item {
+            background: #faf9f5;
+            border: 1px solid #eeece5;
+            border-radius: 9px;
+            padding: 15px;
+            min-width: 0;
+        }
+
+        .detail-item.full {
+            grid-column: 1 / -1;
+        }
+
+        .detail-label {
+            display: block;
+            color: #85877e;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 7px;
+        }
+
+        .detail-value {
+            display: block;
+            color: #344a3b;
+            font-size: 15px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .quantity-value {
+            font-size: 23px;
+            color: #345b45;
+        }
+
+        .stock-status {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .stock-status.low {
+            background: #fff0dc;
+            color: #a36a25;
+        }
+
+        .stock-status.normal {
+            background: #e3f1e5;
+            color: #347348;
+        }
+
+        .info-box {
+            background: #f0f4ef;
+            border: 1px solid #dce8dc;
+            color: #49634d;
+            padding: 14px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            margin-top: 25px;
+            line-height: 1.5;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 21px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 650;
+            transition: .2s;
+        }
+
+        .btn-edit {
+            background: #345b45;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #274735;
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            background: #eeeae1;
+            color: #5d6259;
+        }
+
+        .btn-back:hover {
+            background: #e2ded3;
+        }
+
+        @@media (max-width: 650px) {
+            .container {
+                margin: 22px auto;
+                padding: 0 14px;
+            }
+
+            .details-card {
+                padding: 22px 18px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-item.full {
+                grid-column: auto;
+            }
+
+            .actions {
+                flex-direction: column-reverse;
+            }
+
+            .actions .btn {
+                text-align: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Muebleria Home's</h1>
+    </header>
+
+    <main class="container">
+
+        <div class="details-card">
+
+            <div class="details-header">
+                <div>
+                    <h2>Detalles del inventario</h2>
+                    <p>Información del registro de existencias.</p>
+                </div>
+
+                @if (Model.IsActive)
+                {
+                    <span class="status active">Activo</span>
+                }
+                else
+                {
+                    <span class="status inactive">Inactivo</span>
+                }
+            </div>
+
+            <h3 class="section-title">
+                Ubicación y producto
+            </h3>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <span class="detail-label">ID de inventario</span>
+                    <span class="detail-value">@Model.InventarioId</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Almacén</span>
+                    <span class="detail-value">
+                        @(Model.Almacen?.Nombre ?? "No disponible")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Ubicación</span>
+                    <span class="detail-value">
+                        @(Model.Ubicacion?.Codigo ?? "Sin ubicación asignada")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Variante del producto</span>
+                    <span class="detail-value">
+                        @(Model.Variante?.Sku ?? "No disponible")
+                    </span>
+                </div>
+
+            </div>
+
+            <h3 class="section-title">
+                Control de existencias
+            </h3>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <span class="detail-label">Cantidad disponible</span>
+                    <span class="detail-value quantity-value">
+                        @Model.CantidadDisponible
+                    </span>
+
+                    @if (Model.CantidadDisponible <= Model.StockMinimo)
+                    {
+                        <span class="stock-status low">Stock bajo</span>
+                    }
+                    else
+                    {
+                        <span class="stock-status normal">Stock normal</span>
+                    }
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Cantidad reservada</span>
+                    <span class="detail-value quantity-value">
+                        @Model.CantidadReservada
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Stock mínimo</span>
+                    <span class="detail-value">
+                        @Model.StockMinimo
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Última actualización</span>
+                    <span class="detail-value">
+                        @(Model.UltimaActualizacion?.ToString("dd/MM/yyyy HH:mm") ?? "Sin registro")
+                    </span>
+                </div>
+
+            </div>
+
+            <h3 class="section-title">
+                Información de auditoría
+            </h3>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <span class="detail-label">Usuario de creación</span>
+                    <span class="detail-value">
+                        @(Model.IdUserCreate?.ToString() ?? "Sin registro")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Fecha de creación</span>
+                    <span class="detail-value">
+                        @Model.DateCreate.ToString("dd/MM/yyyy HH:mm")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Usuario de modificación</span>
+                    <span class="detail-value">
+                        @(Model.IdUserUpdate?.ToString() ?? "Sin registro")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Fecha de modificación</span>
+                    <span class="detail-value">
+                        @(Model.DateUpdate?.ToString("dd/MM/yyyy HH:mm") ?? "Sin modificaciones")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Usuario de eliminación</span>
+                    <span class="detail-value">
+                        @(Model.IdUserDelete?.ToString() ?? "Sin registro")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Fecha de eliminación</span>
+                    <span class="detail-value">
+                        @(Model.DateDelete?.ToString("dd/MM/yyyy HH:mm") ?? "No eliminado")
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="info-box">
+                <strong>Información:</strong>
+                Esta sección permite consultar los datos del inventario.
+                Para modificar las existencias o su ubicación, utiliza el botón de edición.
+            </div>
+
+            <div class="actions">
+
+                <a asp-action="Index"
+                   class="btn btn-back">
+                    Volver al inventario
+                </a>
+
+                <a asp-action="Edit"
+                   asp-route-inventarioid="@Model.InventarioId"
+                   class="btn btn-edit">
+                    Editar inventario
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,536 @@
+
+@model MuebleriaWebApp.Models.Venta
+
+@{
+    ViewData["Title"] = "Detalles de venta";
+    Layout = null;
+
+    var detalles = Model.DetalleVenta?
+        .Where(d => d.IsActive)
+        .ToList() ?? new List<MuebleriaWebApp.Models.DetalleVentum>();
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detalles de venta | Mueblería Home's</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f2eb;
+            color: #29352c;
+        }
+
+        .header {
+            background: #26382d;
+            color: white;
+            padding: 24px 5%;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+        }
+
+        .brand span {
+            color: #c6a878;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #d4d8d1;
+            margin-top: 5px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1050px;
+            margin: 40px auto;
+        }
+
+        .back {
+            display: inline-block;
+            color: #657565;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .back:hover {
+            color: #26382d;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e9e4d9;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(40, 50, 40, .045);
+            margin-bottom: 25px;
+        }
+
+        .card-header {
+            background: #344b39;
+            color: white;
+            padding: 27px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .card-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .card-header p {
+            color: #d8dfd7;
+            font-size: 13px;
+        }
+
+        .sale-number {
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 9px;
+            padding: 10px 15px;
+            font-size: 13px;
+        }
+
+        .content {
+            padding: 30px 32px;
+        }
+
+        .section-title {
+            color: #344b39;
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eeeae2;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .info-label {
+            font-size: 11px;
+            color: #99978c;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            font-weight: 700;
+        }
+
+        .info-value {
+            font-size: 14px;
+            color: #39483b;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            width: fit-content;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            background: #edf1e9;
+            color: #526c50;
+        }
+
+        .inactive {
+            background: #f8e9e5;
+            color: #a75e51;
+        }
+
+        .amount-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+            margin-bottom: 15px;
+        }
+
+        .amount-card {
+            background: #f7f5ef;
+            border: 1px solid #eeeae0;
+            border-radius: 10px;
+            padding: 17px;
+        }
+
+        .amount-card span {
+            display: block;
+            color: #99978c;
+            font-size: 11px;
+            margin-bottom: 9px;
+        }
+
+        .amount-card strong {
+            color: #39483b;
+            font-size: 17px;
+        }
+
+        .total-card {
+            background: #344b39;
+            border-radius: 10px;
+            padding: 20px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 13px;
+        }
+
+        .total-card span {
+            font-size: 13px;
+            color: #d8dfd7;
+        }
+
+        .total-card strong {
+            font-size: 25px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px;
+            background: #f5f3ed;
+            color: #77796e;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        td {
+            padding: 15px 14px;
+            border-bottom: 1px solid #eeeae2;
+            color: #485649;
+            font-size: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 28px;
+            color: #99978c;
+            font-size: 13px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 21px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: #344b39;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #26382d;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #eeeae0;
+            color: #71654e;
+        }
+
+        .btn-secondary:hover {
+            background: #e5dfd1;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px 0;
+            font-size: 11px;
+            color: #a0a094;
+        }
+
+        @@media(max-width: 750px) {
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .content {
+                padding: 22px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .amount-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .card-header {
+                padding: 23px;
+            }
+        }
+
+        @@media(max-width: 450px) {
+            .amount-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .total-card {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">Mueblería <span>Home's</span></div>
+        <div class="subtitle">Sistema de gestión administrativa</div>
+    </header>
+
+    <main class="container">
+
+        <a asp-controller="Venta" asp-action="Index" class="back">
+            ← Volver al listado de ventas
+        </a>
+
+        <section class="card">
+
+            <div class="card-header">
+                <div>
+                    <h1>Detalles de venta</h1>
+                    <p>Consulta la información completa de esta operación.</p>
+                </div>
+
+                <div class="sale-number">
+                    Venta #@Model.VentaId
+                </div>
+            </div>
+
+            <div class="content">
+
+                <h2 class="section-title">Información general</h2>
+
+                <div class="info-grid">
+
+                    <div class="info-item">
+                        <span class="info-label">Cliente</span>
+                        <span class="info-value">
+                            @(Model.Cliente?.ClienteNavigation?.Nombre ?? "Sin cliente")
+                            @(Model.Cliente?.ClienteNavigation?.ApellidoPaterno ?? "")
+                            @(Model.Cliente?.ClienteNavigation?.ApellidoMaterno ?? "")
+                        </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Empleado responsable</span>
+                        <span class="info-value">
+                            @(Model.Empleado?.EmpleadoNavigation?.Nombre ?? "Sin empleado")
+                            @(Model.Empleado?.EmpleadoNavigation?.ApellidoPaterno ?? "")
+                            @(Model.Empleado?.EmpleadoNavigation?.ApellidoMaterno ?? "")
+                        </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Sucursal</span>
+                        <span class="info-value">
+                            @(Model.Sucursal?.Nombre ?? "Sin sucursal")
+                        </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Fecha de venta</span>
+                        <span class="info-value">
+                            @Model.FechaVenta.ToString("dd/MM/yyyy HH:mm")
+                        </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Estado de la venta</span>
+                        <span class="status">@Model.Estado</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Estado del registro</span>
+
+                        @if (Model.IsActive)
+                        {
+                            <span class="status">Activo</span>
+                        }
+                        else
+                        {
+                            <span class="status inactive">Inactivo</span>
+                        }
+                    </div>
+
+                </div>
+
+                <h2 class="section-title">Resumen de importes</h2>
+
+                <div class="amount-grid">
+
+                    <div class="amount-card">
+                        <span>Subtotal</span>
+                        <strong>@Model.Subtotal.ToString("C2")</strong>
+                    </div>
+
+                    <div class="amount-card">
+                        <span>Descuento</span>
+                        <strong>@((Model.Descuento ?? 0).ToString("C2"))</strong>
+                    </div>
+
+                    <div class="amount-card">
+                        <span>Impuesto</span>
+                        <strong>@((Model.Impuesto ?? 0).ToString("C2"))</strong>
+                    </div>
+
+                    <div class="amount-card">
+                        <span>Total</span>
+                        <strong>@Model.Total.ToString("C2")</strong>
+                    </div>
+
+                </div>
+
+                <div class="total-card">
+                    <span>Importe total de la venta</span>
+                    <strong>@Model.Total.ToString("C2")</strong>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="card">
+
+            <div class="content">
+
+                <h2 class="section-title">Productos de la venta</h2>
+
+                @if (detalles.Any())
+                {
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID detalle</th>
+                                    <th>ID variante</th>
+                                    <th>Cantidad</th>
+                                    <th>Precio unitario</th>
+                                    <th>Descuento</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var detalle in detalles)
+                                {
+                                    <tr>
+                                        <td>@detalle.DetalleVentaId</td>
+                                        <td>@detalle.VarianteId</td>
+                                        <td>@detalle.Cantidad</td>
+                                        <td>@detalle.PrecioUnitario.ToString("C2")</td>
+                                        <td>@((detalle.Descuento ?? 0).ToString("C2"))</td>
+                                        <td>@detalle.Subtotal.ToString("C2")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="empty">
+                        Esta venta todavía no tiene productos registrados.
+                    </div>
+                }
+
+                <div class="buttons">
+
+                    <a asp-controller="Venta"
+                       asp-action="Index"
+                       class="btn btn-secondary">
+                        Volver
+                    </a>
+
+                    <a asp-controller="Venta"
+                       asp-action="Edit"
+                       asp-route-ventaid="@Model.VentaId"
+                       class="btn btn-primary">
+                        Editar venta
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="footer">
+            Mueblería Home's · Sistema de gestión de ventas
+        </footer>
+
+    </main>
+
+</body>
+</html>

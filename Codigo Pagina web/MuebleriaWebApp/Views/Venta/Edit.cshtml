@@ -1,0 +1,457 @@
+
+@model MuebleriaWebApp.Models.Venta
+
+@{
+    ViewData["Title"] = "Editar venta";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Editar venta | Mueblería Home's</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f2eb;
+            color: #29352c;
+        }
+
+        .header {
+            background: #26382d;
+            color: white;
+            padding: 24px 5%;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+        }
+
+        .brand span {
+            color: #c6a878;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #d4d8d1;
+            margin-top: 5px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 950px;
+            margin: 40px auto;
+        }
+
+        .back {
+            display: inline-block;
+            color: #657565;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .back:hover {
+            color: #26382d;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e9e4d9;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(40, 50, 40, .045);
+        }
+
+        .card-header {
+            background: #344b39;
+            color: white;
+            padding: 27px 32px;
+        }
+
+        .card-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .card-header p {
+            color: #d8dfd7;
+            font-size: 13px;
+        }
+
+        .form-body {
+            padding: 32px;
+        }
+
+        .section-title {
+            color: #344b39;
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eeeae2;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 21px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #485649;
+        }
+
+        .required {
+            color: #b66b5b;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #deded5;
+            border-radius: 8px;
+            background: #fff;
+            color: #38463a;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: .2s;
+        }
+
+        input:focus, select:focus {
+            border-color: #647b68;
+            box-shadow: 0 0 0 3px rgba(100, 123, 104, .1);
+        }
+
+        .validation {
+            color: #b45d50;
+            font-size: 11px;
+        }
+
+        .validation-summary {
+            background: #f9e9e6;
+            border: 1px solid #eac9c1;
+            color: #9d5145;
+            border-radius: 8px;
+            padding: 13px 16px;
+            margin-bottom: 23px;
+            font-size: 12px;
+        }
+
+        .info-box {
+            background: #f6f4ee;
+            border-left: 4px solid #b99b6d;
+            padding: 15px 17px;
+            border-radius: 5px;
+            margin-bottom: 27px;
+            color: #777568;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-top: 23px;
+            border-top: 1px solid #eeeae2;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 21px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: #344b39;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #26382d;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #eeeae0;
+            color: #71654e;
+        }
+
+        .btn-secondary:hover {
+            background: #e5dfd1;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px 0;
+            font-size: 11px;
+            color: #a0a094;
+        }
+
+        @@media(max-width: 650px) {
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .form-body {
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .card-header {
+                padding: 23px;
+            }
+
+            .buttons {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">Mueblería <span>Home's</span></div>
+        <div class="subtitle">Sistema de gestión administrativa</div>
+    </header>
+
+    <main class="container">
+
+        <a asp-controller="Venta" asp-action="Index" class="back">
+            ← Volver al listado de ventas
+        </a>
+
+        <section class="card">
+
+            <div class="card-header">
+                <h1>Editar venta</h1>
+                <p>Modifica la información general de la operación.</p>
+            </div>
+
+            <div class="form-body">
+
+                <form asp-controller="Venta"
+                      asp-action="Edit"
+                      asp-route-ventaid="@Model.VentaId"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" asp-for="VentaId" />
+
+                    <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+                    <h2 class="section-title">Información general</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label asp-for="ClienteId">
+                                Cliente <span class="required">*</span>
+                            </label>
+
+                            <select asp-for="ClienteId" asp-items="ViewBag.ClienteId">
+                                <option value="">Selecciona un cliente</option>
+                            </select>
+
+                            <span asp-validation-for="ClienteId" class="validation"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="EmpleadoId">
+                                Empleado <span class="required">*</span>
+                            </label>
+
+                            <select asp-for="EmpleadoId" asp-items="ViewBag.EmpleadoId">
+                                <option value="">Selecciona un empleado</option>
+                            </select>
+
+                            <span asp-validation-for="EmpleadoId" class="validation"></span>
+                        </div>
+
+                        <div class="form-group full">
+                            <label asp-for="SucursalId">
+                                Sucursal <span class="required">*</span>
+                            </label>
+
+                            <select asp-for="SucursalId" asp-items="ViewBag.SucursalId">
+                                <option value="">Selecciona una sucursal</option>
+                            </select>
+
+                            <span asp-validation-for="SucursalId" class="validation"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="FechaVenta">
+                                Fecha de venta <span class="required">*</span>
+                            </label>
+
+                            <input asp-for="FechaVenta"
+                                   type="datetime-local"
+                                   asp-format="{0:yyyy-MM-ddTHH:mm}" />
+
+                            <span asp-validation-for="FechaVenta" class="validation"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Estado">
+                                Estado de la venta <span class="required">*</span>
+                            </label>
+
+                            <select asp-for="Estado">
+                                <option value="">Selecciona un estado</option>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="En proceso">En proceso</option>
+                                <option value="Completada">Completada</option>
+                                <option value="Cancelada">Cancelada</option>
+                            </select>
+
+                            <span asp-validation-for="Estado" class="validation"></span>
+                        </div>
+
+                    </div>
+
+                    <h2 class="section-title">Información de importes</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label asp-for="Subtotal">
+                                Subtotal <span class="required">*</span>
+                            </label>
+
+                            <input asp-for="Subtotal"
+                                   type="number"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="0.00" />
+
+                            <span asp-validation-for="Subtotal" class="validation"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Descuento">Descuento</label>
+
+                            <input asp-for="Descuento"
+                                   type="number"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="0.00" />
+
+                            <span asp-validation-for="Descuento" class="validation"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Impuesto">Impuesto</label>
+
+                            <input asp-for="Impuesto"
+                                   type="number"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="0.00" />
+
+                            <span asp-validation-for="Impuesto" class="validation"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Total">
+                                Total <span class="required">*</span>
+                            </label>
+
+                            <input asp-for="Total"
+                                   type="number"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="0.00" />
+
+                            <span asp-validation-for="Total" class="validation"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Importante:</strong> Los cambios realizados aquí modifican
+                        únicamente la información general de la venta. Los detalles de productos,
+                        pagos y envíos se administran desde sus respectivos módulos.
+                    </div>
+
+                    <div class="buttons">
+
+                        <a asp-controller="Venta"
+                           asp-action="Index"
+                           class="btn btn-secondary">
+                            Cancelar
+                        </a>
+
+                        <button type="submit" class="btn btn-primary">
+                            Guardar cambios
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </section>
+
+        <footer class="footer">
+            Mueblería Home's · Sistema de gestión de ventas
+        </footer>
+
+    </main>
+
+</body>
+</html>

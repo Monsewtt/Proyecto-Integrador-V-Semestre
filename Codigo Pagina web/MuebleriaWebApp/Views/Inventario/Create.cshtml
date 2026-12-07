@@ -1,0 +1,387 @@
+
+@model MuebleriaWebApp.Models.Inventario
+
+@{
+    ViewData["Title"] = "Nuevo registro de inventario";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Nuevo inventario | Muebleria Home's</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f2eb;
+            color: #26382e;
+        }
+
+        .header {
+            background: #243d32;
+            color: white;
+            padding: 23px 5%;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 15px;
+            padding: 32px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+        }
+
+        .form-header {
+            margin-bottom: 28px;
+        }
+
+        .form-header h2 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .form-header p {
+            color: #777;
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        .section-title {
+            font-size: 17px;
+            color: #345b45;
+            border-bottom: 1px solid #e8e5dc;
+            padding-bottom: 10px;
+            margin: 28px 0 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 650;
+            color: #425347;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #dddcd4;
+            border-radius: 8px;
+            background: #fcfbf8;
+            color: #26382e;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border .2s;
+        }
+
+        input:focus, select:focus {
+            border-color: #52785e;
+            box-shadow: 0 0 0 3px rgba(82,120,94,.10);
+        }
+
+        input:disabled {
+            background: #efeee8;
+            color: #777;
+        }
+
+        .hint {
+            color: #888;
+            font-size: 11px;
+        }
+
+        .validation {
+            color: #b4473e;
+            font-size: 12px;
+        }
+
+        .validation-summary {
+            background: #f9e8e5;
+            color: #a4473e;
+            border: 1px solid #efd0ca;
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 21px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 650;
+            border: none;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: #345b45;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #274735;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #eeeae1;
+            color: #5d6259;
+        }
+
+        .btn-secondary:hover {
+            background: #e2ded3;
+        }
+
+        .info-box {
+            background: #f0f4ef;
+            border: 1px solid #dce8dc;
+            color: #49634d;
+            padding: 14px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            margin-top: 25px;
+            line-height: 1.5;
+        }
+
+        @@media (max-width: 650px) {
+            .container {
+                margin: 22px auto;
+                padding: 0 14px;
+            }
+
+            .form-card {
+                padding: 22px 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+            }
+
+            .form-actions .btn {
+                text-align: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Muebleria Home's</h1>
+    </header>
+
+    <main class="container">
+
+        <div class="form-card">
+
+            <div class="form-header">
+                <h2>Registrar inventario</h2>
+                <p>Completa la información para registrar las existencias de una variante en un almacén.</p>
+            </div>
+
+            <form asp-action="Create" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="validation-summary"></div>
+
+                <h3 class="section-title">
+                    Ubicación y producto
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label asp-for="AlmacenId">Almacén *</label>
+
+                        <select asp-for="AlmacenId"
+                                asp-items="ViewBag.AlmacenId"
+                                id="AlmacenId">
+                            <option value="">Selecciona un almacén</option>
+                        </select>
+
+                        <span asp-validation-for="AlmacenId"
+                              class="validation"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="UbicacionId">Ubicación</label>
+
+                        <select asp-for="UbicacionId"
+                                asp-items="ViewBag.UbicacionId"
+                                id="UbicacionId">
+                            <option value="">Sin ubicación específica</option>
+                        </select>
+
+                        <span asp-validation-for="UbicacionId"
+                              class="validation"></span>
+
+                        <span class="hint">
+                            Opcional. Debe pertenecer al almacén seleccionado.
+                        </span>
+                    </div>
+
+                    <div class="form-group full">
+                        <label asp-for="VarianteId">Variante del producto *</label>
+
+                        <select asp-for="VarianteId"
+                                asp-items="ViewBag.VarianteId">
+                            <option value="">Selecciona una variante (SKU)</option>
+                        </select>
+
+                        <span asp-validation-for="VarianteId"
+                              class="validation"></span>
+                    </div>
+
+                </div>
+
+                <h3 class="section-title">
+                    Control de existencias
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label asp-for="CantidadDisponible">
+                            Cantidad disponible *
+                        </label>
+
+                        <input asp-for="CantidadDisponible"
+                               type="number"
+                               min="0"
+                               step="1"
+                               placeholder="Ej. 20" />
+
+                        <span asp-validation-for="CantidadDisponible"
+                              class="validation"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="CantidadReservada">
+                            Cantidad reservada *
+                        </label>
+
+                        <input asp-for="CantidadReservada"
+                               type="number"
+                               min="0"
+                               step="1"
+                               placeholder="Ej. 5" />
+
+                        <span asp-validation-for="CantidadReservada"
+                              class="validation"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="StockMinimo">
+                            Stock mínimo *
+                        </label>
+
+                        <input asp-for="StockMinimo"
+                               type="number"
+                               min="0"
+                               step="1"
+                               placeholder="Ej. 3" />
+
+                        <span asp-validation-for="StockMinimo"
+                              class="validation"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fecha de registro</label>
+
+                        <input type="text"
+                               value="@DateTime.Now.ToString("dd/MM/yyyy HH:mm")"
+                               disabled />
+
+                        <span class="hint">
+                            Se establece automáticamente al guardar.
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="info-box">
+                    <strong>Información importante:</strong>
+                    El registro se creará como activo. La fecha de actualización
+                    y los datos de auditoría se gestionan desde el controlador.
+                    No se crea ningún movimiento de inventario automáticamente.
+                </div>
+
+                <div class="form-actions">
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Registrar inventario
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

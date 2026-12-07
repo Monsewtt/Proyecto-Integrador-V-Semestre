@@ -1,0 +1,412 @@
+﻿
+@{
+    ViewData["Title"] = "Acceso de clientes";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Acceso de clientes | Mueblería Home's</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f2eb;
+            color: #29352c;
+        }
+
+        .login-container {
+            display: flex;
+            width: 950px;
+            max-width: 100%;
+            min-height: 570px;
+            background: #fffdf8;
+            border: 1px solid #e9e4d9;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(38, 56, 45, .12);
+        }
+
+        /* Panel de marca */
+
+        .brand-panel {
+            width: 46%;
+            background: #26382d;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 45px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-panel::before,
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(198, 168, 120, .18);
+            border-radius: 50%;
+            width: 350px;
+            height: 350px;
+        }
+
+        .brand-panel::before {
+            top: -190px;
+            left: -160px;
+        }
+
+        .brand-panel::after {
+            bottom: -210px;
+            right: -170px;
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-icon {
+            font-size: 38px;
+            color: #c6a878;
+            margin-bottom: 18px;
+        }
+
+        .brand-panel h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 39px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .brand-panel h1 span {
+            color: #c6a878;
+        }
+
+        .brand-line {
+            width: 65px;
+            height: 3px;
+            background: #c6a878;
+            margin: 25px auto;
+            border-radius: 5px;
+        }
+
+        .brand-panel p {
+            color: #d4d8d1;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 280px;
+        }
+
+        .brand-caption {
+            margin-top: 45px;
+            color: #aeb9ae;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Formulario */
+
+        .form-panel {
+            width: 54%;
+            padding: 65px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-label-top {
+            color: #a18a62;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .form-panel h2 {
+            color: #26382d;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 9px;
+        }
+
+        .subtitle {
+            color: #85877e;
+            font-size: 13px;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        label {
+            display: block;
+            color: #465348;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #deded5;
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            color: #344638;
+            background: #fff;
+            transition: .2s;
+        }
+
+        input:focus {
+            border-color: #647b68;
+            box-shadow: 0 0 0 3px rgba(100, 123, 104, .10);
+        }
+
+        input::placeholder {
+            color: #aaa99f;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            margin-top: 5px;
+            background: #344b39;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-login:hover {
+            background: #24362a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(38, 56, 45, .15);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #85877e;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .register-link a {
+            display: inline-block;
+            color: #344b39;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .register-link a:hover {
+            color: #a18a62;
+            text-decoration: underline;
+        }
+
+        .separator {
+            height: 1px;
+            background: #eeeae2;
+            margin: 20px 0;
+        }
+
+        .error {
+            background: #f4e7e3;
+            color: #a15b4d;
+            border: 1px solid #e8cbc4;
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #aaa99f;
+            font-size: 10px;
+            margin-top: 30px;
+        }
+
+        @@media (max-width: 700px) {
+            body {
+                padding: 15px;
+            }
+
+            .login-container {
+                flex-direction: column;
+                width: 470px;
+            }
+
+            .brand-panel,
+            .form-panel {
+                width: 100%;
+            }
+
+            .brand-panel {
+                padding: 40px 25px;
+                min-height: 230px;
+            }
+
+            .brand-panel h1 {
+                font-size: 32px;
+            }
+
+            .brand-caption {
+                margin-top: 20px;
+            }
+
+            .form-panel {
+                padding: 40px 30px;
+            }
+        }
+
+        @@media (max-width: 380px) {
+            .form-panel {
+                padding: 35px 20px;
+            }
+
+            .brand-panel h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="brand-panel">
+            <div class="brand-content">
+
+                <div class="brand-icon">✧</div>
+
+                <h1>
+                    Mueblería
+                    <span>Home's</span>
+                </h1>
+
+                <div class="brand-line"></div>
+
+                <p>
+                    Diseño, calidad y comodidad para crear espacios que se sienten como hogar.
+                </p>
+
+                <div class="brand-caption">
+                    Diseño y calidad
+                </div>
+
+            </div>
+        </section>
+
+        <section class="form-panel">
+
+            <div class="form-label-top">
+                Área de clientes
+            </div>
+
+            <h2>Bienvenido</h2>
+
+            <p class="subtitle">
+                Ingresa a tu cuenta para continuar.
+            </p>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="error">
+                    ⚠ @ViewBag.Error
+                </div>
+            }
+
+            <form asp-controller="AccesoCliente"
+                  asp-action="Login"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <label for="correo">Correo electrónico</label>
+
+                    <input type="email"
+                           id="correo"
+                           name="correo"
+                           maxlength="120"
+                           autocomplete="email"
+                           placeholder="ejemplo@correo.com"
+                           required />
+                </div>
+
+                <div class="form-group">
+                    <label for="contrasena">Contraseña</label>
+
+                    <input type="password"
+                           id="contrasena"
+                           name="contrasena"
+                           autocomplete="current-password"
+                           placeholder="Ingresa tu contraseña"
+                           required />
+                </div>
+
+                <button type="submit" class="btn-login">
+                    Iniciar sesión →
+                </button>
+
+            </form>
+
+            <div class="register-link">
+                ¿Todavía no tienes una cuenta?
+
+                <br />
+
+                <a href="@Url.Action("Registro", "RegistroCliente")">
+                    Crear cuenta de cliente
+                </a>
+
+                <div class="separator"></div>
+
+                <a href="@Url.Action("Login", "Cuenta")">
+                    ← Volver al acceso de empleados
+                </a>
+            </div>
+
+            <div class="footer">
+                © 2026 Mueblería Home's. Sistema de gestión.
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,297 @@
+
+@model MuebleriaWebApp.Models.Cliente
+
+@{
+    ViewData["Title"] = "Registrar cliente";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registrar cliente | Muebleria Home's</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 20px;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f2eb;
+            color: #243d32;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .header p {
+            color: #777;
+            margin-top: 8px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.06);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 25px 0 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e8e5dc;
+            color: #345b45;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd9ce;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            color: #243d32;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #345b45;
+            box-shadow: 0 0 0 3px rgba(52,91,69,.12);
+        }
+
+        .text-danger {
+            color: #b42318;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e8e5dc;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #345b45;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #243d32;
+        }
+
+        .btn-secondary {
+            background: #e9e6dd;
+            color: #243d32;
+        }
+
+        .btn-secondary:hover {
+            background: #dedacf;
+        }
+
+        @@media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .buttons {
+                flex-direction: column-reverse;
+            }
+
+            .buttons .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header">
+            <h1>Registrar cliente</h1>
+            <p>Completa los datos personales y la información del cliente.</p>
+        </div>
+
+        <div class="card">
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="section-title">Datos personales</div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label asp-for="ClienteNavigation.Nombre">Nombre</label>
+                        <input asp-for="ClienteNavigation.Nombre"
+                               placeholder="Nombre del cliente" />
+                        <span asp-validation-for="ClienteNavigation.Nombre"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ClienteNavigation.ApellidoPaterno">
+                            Apellido paterno
+                        </label>
+                        <input asp-for="ClienteNavigation.ApellidoPaterno"
+                               placeholder="Apellido paterno" />
+                        <span asp-validation-for="ClienteNavigation.ApellidoPaterno"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ClienteNavigation.ApellidoMaterno">
+                            Apellido materno
+                        </label>
+                        <input asp-for="ClienteNavigation.ApellidoMaterno"
+                               placeholder="Apellido materno" />
+                        <span asp-validation-for="ClienteNavigation.ApellidoMaterno"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ClienteNavigation.Telefono">
+                            Teléfono
+                        </label>
+                        <input asp-for="ClienteNavigation.Telefono"
+                               type="tel"
+                               placeholder="Número de teléfono" />
+                        <span asp-validation-for="ClienteNavigation.Telefono"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ClienteNavigation.Correo">
+                            Correo electrónico
+                        </label>
+                        <input asp-for="ClienteNavigation.Correo"
+                               type="email"
+                               placeholder="correo@ejemplo.com" />
+                        <span asp-validation-for="ClienteNavigation.Correo"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ClienteNavigation.FechaNacimiento">
+                            Fecha de nacimiento
+                        </label>
+                        <input asp-for="ClienteNavigation.FechaNacimiento"
+                               type="date" />
+                        <span asp-validation-for="ClienteNavigation.FechaNacimiento"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="section-title">Información del cliente</div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label asp-for="TipoCliente">Tipo de cliente</label>
+                        <select asp-for="TipoCliente">
+                            <option value="">Selecciona una opción</option>
+                            <option value="Particular">Particular</option>
+                            <option value="Empresa">Empresa</option>
+                        </select>
+                        <span asp-validation-for="TipoCliente"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Rfc">RFC</label>
+                        <input asp-for="Rfc"
+                               placeholder="RFC del cliente" />
+                        <span asp-validation-for="Rfc"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="buttons">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Registrar cliente
+                    </button>
+                </div>
+                <div asp-validation-summary="All"
+     style="color:#a52a2a; margin-bottom:15px;">
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div style="color:#a52a2a; margin-bottom:15px;">
+        @TempData["Error"]
+    </div>
+}
+
+            </form>
+        </div>
+    </div>
+</body>
+</html>

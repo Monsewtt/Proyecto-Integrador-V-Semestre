@@ -1,0 +1,395 @@
+
+@model IEnumerable<MuebleriaWebApp.Models.Empleado>
+
+@{
+    ViewData["Title"] = "Gestión de empleados";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gestión de empleados | Mueblería Home's</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f5f2eb;
+            color: #243d32;
+        }
+
+        .container {
+            max-width: 1450px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            color: #243d32;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: #777;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 17px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: #345b45;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e8e3d8;
+            color: #243d32;
+        }
+
+        .btn-info {
+            background: #e4edf0;
+            color: #315b70;
+        }
+
+        .btn-warning {
+            background: #f5e9c9;
+            color: #795b17;
+        }
+
+        .btn-danger {
+            background: #f5dddd;
+            color: #9b2929;
+        }
+
+        .message {
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background: #dcefe1;
+            color: #24613a;
+            font-weight: bold;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .search {
+            width: 320px;
+            max-width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d8d5cc;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.06);
+        }
+
+        table {
+            width: 100%;
+            min-width: 1150px;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 16px 13px;
+            background: #243d32;
+            color: white;
+            text-align: left;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 13px;
+            border-bottom: 1px solid #eeeae2;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #faf9f6;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .active {
+            background: #dcefe1;
+            color: #24613a;
+        }
+
+        .inactive {
+            background: #f5dddd;
+            color: #9b2929;
+        }
+
+        .actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .actions .btn {
+            padding: 8px 10px;
+            font-size: 12px;
+        }
+
+        .empty {
+            padding: 35px;
+            text-align: center;
+            color: #888;
+        }
+
+        .counter {
+            color: #777;
+            font-size: 13px;
+        }
+
+        form {
+            margin: 0;
+        }
+
+        @@media (max-width: 700px) {
+            body {
+                padding: 18px;
+            }
+
+            .search {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <div class="header">
+            <div>
+                <h1>Gestión de empleados</h1>
+                <p class="subtitle">Consulta y administra el personal de Mueblería Home's.</p>
+            </div>
+
+            <a asp-action="Create" class="btn btn-primary">
+                + Registrar empleado
+            </a>
+        </div>
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="message">
+                @TempData["Mensaje"]
+            </div>
+        }
+
+        <div class="toolbar">
+            <input type="text"
+                   id="buscador"
+                   class="search"
+                   placeholder="Buscar empleado, sucursal o puesto..." />
+
+            <span class="counter">
+                Total de registros: <strong id="totalEmpleados">@Model.Count()</strong>
+            </span>
+        </div>
+
+        <div class="table-container">
+            <table id="tablaEmpleados">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Empleado</th>
+                        <th>Teléfono</th>
+                        <th>Correo</th>
+                        <th>Sucursal</th>
+                        <th>Departamento</th>
+                        <th>Puesto</th>
+                        <th>Contratación</th>
+                        <th>Salario</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var empleado in Model)
+                        {
+                            var nombreCompleto = $"{empleado.EmpleadoNavigation?.Nombre} {empleado.EmpleadoNavigation?.ApellidoPaterno} {empleado.EmpleadoNavigation?.ApellidoMaterno}".Trim();
+
+                            <tr>
+                                <td>@empleado.EmpleadoId</td>
+
+                                <td>
+                                    @(string.IsNullOrWhiteSpace(nombreCompleto)
+                                        ? "Sin nombre"
+                                        : nombreCompleto)
+                                </td>
+
+                                <td>
+                                    @(empleado.EmpleadoNavigation?.Telefono ?? "—")
+                                </td>
+
+                                <td>
+                                    @(empleado.EmpleadoNavigation?.Correo ?? "—")
+                                </td>
+
+                                <td>
+                                    @(empleado.Sucursal?.Nombre ?? "—")
+                                </td>
+
+                                <td>
+                                    @(empleado.Departamento?.Nombre ?? "—")
+                                </td>
+
+                                <td>
+                                    @(empleado.Puesto?.Nombre ?? "—")
+                                </td>
+
+                                <td>
+                                    @empleado.FechaContratacion.ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td>
+                                    @empleado.Salario.ToString("C2")
+                                </td>
+
+                                <td>
+                                    @if (empleado.IsActive)
+                                    {
+                                        <span class="status active">Activo</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status inactive">Inactivo</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <div class="actions">
+
+                                        <a asp-action="Details"
+                                           asp-route-empleadoid="@empleado.EmpleadoId"
+                                           class="btn btn-info">
+                                            Ver
+                                        </a>
+
+                                        <a asp-action="Edit"
+                                           asp-route-empleadoid="@empleado.EmpleadoId"
+                                           class="btn btn-warning">
+                                            Editar
+                                        </a>
+
+                                        <form asp-action="CambiarEstado"
+                                              asp-route-empleadoid="@empleado.EmpleadoId"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            @if (empleado.IsActive)
+                                            {
+                                                <button type="submit" class="btn btn-danger">
+                                                    Desactivar
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button type="submit" class="btn btn-primary">
+                                                    Activar
+                                                </button>
+                                            }
+                                        </form>
+
+                                        <a asp-action="Delete"
+                                           asp-route-empleadoid="@empleado.EmpleadoId"
+                                           class="btn btn-secondary">
+                                            Baja
+                                        </a>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="11" class="empty">
+                                Todavía no hay empleados registrados.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <script>
+        const buscador = document.getElementById("buscador");
+        const filas = document.querySelectorAll("#tablaEmpleados tbody tr");
+        const total = document.getElementById("totalEmpleados");
+
+        buscador.addEventListener("input", function () {
+            const texto = this.value.toLowerCase().trim();
+            let encontrados = 0;
+
+            filas.forEach(fila => {
+                const contenido = fila.textContent.toLowerCase();
+                const coincide = contenido.includes(texto);
+
+                fila.style.display = coincide ? "" : "none";
+
+                if (coincide) {
+                    encontrados++;
+                }
+            });
+
+            total.textContent = encontrados;
+        });
+    </script>
+</body>
+</html>

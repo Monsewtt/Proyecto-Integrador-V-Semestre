@@ -1,0 +1,415 @@
+﻿
+@{
+    ViewData["Title"] = "Panel administrativo";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Panel administrativo |  Mueblería Home's</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f2eb;
+            color: #29352c;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #26382d;
+            color: #fff;
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+        }
+
+        .brand span {
+            color: #c6a878;
+        }
+
+        .header-subtitle {
+            font-size: 12px;
+            color: #d4d8d1;
+            margin-top: 5px;
+        }
+
+        .btn-volver {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            border: 1px solid #718174;
+            padding: 10px 17px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn-volver:hover {
+            background: #405646;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 42px auto;
+        }
+
+        .intro {
+            margin-bottom: 32px;
+        }
+
+        .intro h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            color: #26382d;
+            margin-bottom: 9px;
+        }
+
+        .intro p {
+            color: #85877e;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .welcome-name {
+            color: #344b39;
+            font-weight: 700;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 19px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: #304535;
+        }
+
+        .section-heading span {
+            font-size: 12px;
+            color: #99998f;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 19px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            min-height: 190px;
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            border: 1px solid #e9e4d9;
+            text-decoration: none;
+            color: #29352c;
+            box-shadow: 0 3px 12px rgba(40, 50, 40, .035);
+            transition: .25s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #c6a878;
+            box-shadow: 0 8px 22px rgba(40, 50, 40, .09);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 19px;
+        }
+
+        .icon-container {
+            width: 49px;
+            height: 49px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f2eb;
+            border-radius: 12px;
+            font-size: 25px;
+        }
+
+        .card-arrow {
+            color: #b4a17e;
+            font-size: 20px;
+            transition: .2s;
+        }
+
+        .card:hover .card-arrow {
+            transform: translateX(4px);
+            color: #344b39;
+        }
+
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            color: #304535;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #85877e;
+            line-height: 1.6;
+            font-size: 12px;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            padding-top: 17px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #9b8868;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .card-footer span {
+            transition: .2s;
+        }
+
+        .card:hover .card-footer span {
+            transform: translateX(3px);
+        }
+
+        .footer {
+            text-align: center;
+            color: #a0a094;
+            font-size: 11px;
+            padding: 30px 15px;
+            margin-top: 25px;
+        }
+
+        @@media (max-width: 900px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @@media (max-width: 550px) {
+            .container {
+                width: 94%;
+                margin: 30px auto;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .intro h1 {
+                font-size: 27px;
+            }
+
+            .card {
+                min-height: 175px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <div class="brand">Mueblería<span>Home's</span></div>
+            <div class="header-subtitle">Sistema de gestión administrativa</div>
+        </div>
+
+        <a asp-controller="Catalogo"
+           asp-action="Index"
+           class="btn-volver">
+            ← Volver al catálogo
+        </a>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h1>Panel administrativo</h1>
+
+            <p>
+                Bienvenido,
+                <span class="welcome-name">@User.Identity?.Name</span>.
+                Desde aquí puedes consultar y administrar los diferentes módulos de la tienda.
+            </p>
+        </section>
+
+        <div class="section-heading">
+            <h2>Módulos del sistema</h2>
+            <span>8 módulos disponibles</span>
+        </div>
+
+        <section class="grid">
+
+            <!-- PRODUCTOS -->
+            <a class="card" asp-controller="Productos" asp-action="Index">
+                <div class="card-top">
+                    <div class="icon-container">🪑</div>
+                    <span class="card-arrow">→</span>
+                </div>
+
+                <h3>Productos</h3>
+                <p>Consulta y administra el catálogo, los precios y la disponibilidad de los productos.</p>
+
+                <div class="card-footer">
+                    <span>Administrar productos →</span>
+                </div>
+            </a>
+
+            <!-- CLIENTES -->
+            <a class="card" asp-controller="Cliente" asp-action="Index">
+                <div class="card-top">
+                    <div class="icon-container">👥</div>
+                    <span class="card-arrow">→</span>
+                </div>
+
+                <h3>Clientes</h3>
+                <p>Consulta y administra la información de los clientes registrados en la tienda.</p>
+
+                <div class="card-footer">
+                    <span>Administrar clientes →</span>
+                </div>
+            </a>
+
+            <!-- EMPLEADOS -->
+            <a class="card" asp-controller="Empleado" asp-action="Index">
+                <div class="card-top">
+                    <div class="icon-container">🧑‍💼</div>
+                    <span class="card-arrow">→</span>
+                </div>
+
+                <h3>Empleados</h3>
+                <p>Gestiona la información del personal y sus datos laborales.</p>
+
+                <div class="card-footer">
+                    <span>Administrar empleados →</span>
+                </div>
+            </a>
+
+            <!-- INVENTARIO -->
+            <a class="card" asp-controller="Inventario" asp-action="Index">
+                <div class="card-top">
+                    <div class="icon-container">📦</div>
+                    <span class="card-arrow">→</span>
+                </div>
+
+                <h3>Inventario</h3>
+                <p>Consulta y administra las existencias y los registros de inventario.</p>
+
+                <div class="card-footer">
+                    <span>Administrar inventario →</span>
+                </div>
+            </a>
+
+            <!-- VENTAS -->
+            <a class="card" asp-controller="Venta" asp-action="Index">
+                <div class="card-top">
+                    <div class="icon-container">🧾</div>
+                    <span class="card-arrow">→</span>
+                </div>
+
+                <h3>Ventas</h3>
+                <p>Consulta y administra las operaciones de venta registradas en el sistema.</p>
+
+                <div class="card-footer">
+                    <span>Administrar ventas →</span>
+                </div>
+            </a>
+
+            <!-- COMPRAS -->
+            <a class="card" asp-controller="Compra" asp-action="Index">
+                <div class="card-top">
+                    <div class="icon-container">🛒</div>
+                    <span class="card-arrow">→</span>
+                </div>
+
+                <h3>Compras</h3>
+                <p>Consulta y administra las compras realizadas y la información de los proveedores.</p>
+
+                <div class="card-footer">
+                    <span>Administrar compras →</span>
+                </div>
+            </a>
+
+            <!-- USUARIOS -->
+            <a class="card" asp-controller="Usuario" asp-action="Index">
+                <div class="card-top">
+                    <div class="icon-container">🔐</div>
+                    <span class="card-arrow">→</span>
+                </div>
+
+                <h3>Usuarios y permisos</h3>
+                <p>Administra las cuentas de acceso y los roles de los usuarios del sistema.</p>
+
+                <div class="card-footer">
+                    <span>Administrar usuarios →</span>
+                </div>
+            </a>
+
+            <!-- MOTOR DE BASE DE DATOS -->
+            <a class="card"
+               asp-controller="DatabaseProvider"
+               asp-action="Index">
+
+                <div class="card-top">
+                    <div class="icon-container">🔄</div>
+                    <span class="card-arrow">→</span>
+                </div>
+
+                <h3>Motor de base de datos</h3>
+                <p>
+                    Consulta y cambia entre SQL Server y PostgreSQL
+                    para controlar el proveedor utilizado por el sistema.
+                </p>
+
+                <div class="card-footer">
+                    <span>Administrar conexión →</span>
+                </div>
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        Mueblería Home's · Sistema de gestión administrativa
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+﻿@{
+    ViewData["Title"] = "Migración de bases de datos";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Migración de bases de datos | Casa Nogal</title>
+
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: grid;
+                place-items: center;
+                background: #f2eee5;
+                font-family: Arial, sans-serif;
+                color: #263b30;
+            }
+
+            .panel {
+                width: min(90%, 520px);
+                padding: 35px;
+                background: white;
+                border-radius: 16px;
+                box-shadow: 0 8px 30px #00000012;
+                text-align: center;
+            }
+
+            h1 {
+                margin-top: 0;
+                color: #315b43;
+            }
+
+            p {
+                line-height: 1.6;
+                color: #606a62;
+            }
+
+            .warning {
+                margin: 24px 0;
+                padding: 14px;
+                border-radius: 8px;
+                background: #fff3d9;
+                color: #76531b;
+                line-height: 1.5;
+            }
+
+            button {
+                border: 0;
+                border-radius: 8px;
+                padding: 14px 24px;
+                background: #315b43;
+                color: white;
+                font-weight: bold;
+                cursor: pointer;
+                transition: background .2s;
+            }
+
+                button:hover {
+                    background: #244632;
+                }
+
+            .subtitle {
+                font-size: 13px;
+                color: #899188;
+                margin-top: 25px;
+            }
+    </style>
+</head>
+
+<body>
+    <main class="panel">
+
+        <h1>Migración de bases de datos</h1>
+
+        <p>
+            Esta operación transferirá los registros
+            de SQL Server hacia PostgreSQL.
+        </p>
+
+        <div class="warning">
+            <strong>Importante</strong>
+            <br />
+            Verifica que PostgreSQL esté vacío antes
+            de continuar. La operación se cancelará
+            si encuentra registros.
+        </div>
+
+        <form asp-controller="DatabaseMigration"
+              asp-action="Migrate"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <button type="submit"
+                    onclick="return confirm('¿Confirmas iniciar la migración de las 53 tablas?');">
+                Iniciar migración
+            </button>
+
+        </form>
+
+        <div class="subtitle">
+            Casa Nogal | Administración de bases de datos
+        </div>
+
+    </main>
+</body>
+</html>

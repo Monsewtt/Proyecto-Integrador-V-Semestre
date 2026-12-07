@@ -1,0 +1,349 @@
+﻿
+@{
+    ViewData["Title"] = "Motor de base de datos";
+    Layout = null;
+
+    string proveedorActual = ViewBag.CurrentProvider?.ToString() ?? "SqlServer";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Motor de base de datos |  Mueblería Home's</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f2eb;
+            color: #29352c;
+        }
+
+        .header {
+            background: #26382d;
+            color: white;
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+        }
+
+        .brand span {
+            color: #c6a878;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #d4d8d1;
+            margin-top: 5px;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+            border: 1px solid #718174;
+            padding: 10px 17px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 950px;
+            margin: 45px auto;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #26382d;
+        }
+
+        .description {
+            color: #85877e;
+            font-size: 14px;
+            margin: 9px 0 28px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e9e4d9;
+            border-radius: 13px;
+            padding: 27px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(40, 50, 40, .035);
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: #304535;
+            margin-bottom: 12px;
+        }
+
+        .current {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #f5f2eb;
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 15px;
+        }
+
+        .icon {
+            font-size: 30px;
+        }
+
+        .current strong {
+            display: block;
+            color: #344b39;
+            font-size: 16px;
+        }
+
+        .current small {
+            color: #85877e;
+            font-size: 12px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .option {
+            border: 1px solid #e9e4d9;
+            border-radius: 10px;
+            padding: 19px;
+        }
+
+        .option h3 {
+            color: #344b39;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .option p {
+            color: #85877e;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .radio {
+            margin-bottom: 12px;
+            accent-color: #344b39;
+        }
+
+        .btn {
+            background: #344b39;
+            color: white;
+            padding: 12px 19px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .btn:hover {
+            background: #24362a;
+        }
+
+        .alert {
+            padding: 14px 18px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            background: #e5efe5;
+            color: #426c48;
+        }
+
+        .alert-error {
+            background: #f4e7e3;
+            color: #a15b4d;
+        }
+
+        .warning {
+            background: #f7f2e7;
+            border-left: 4px solid #c6a878;
+            padding: 17px;
+            border-radius: 7px;
+            color: #796747;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #a0a094;
+            font-size: 11px;
+            padding: 30px;
+        }
+
+        @@media(max-width: 600px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <div class="brand">Mueblería<span>Home's</span></div>
+            <div class="subtitle">Administración del sistema</div>
+        </div>
+
+        <a asp-controller="Panel"
+           asp-action="Index"
+           class="back">
+            ← Volver al panel
+        </a>
+    </header>
+
+    <main class="container">
+
+        <h1>Motor de base de datos</h1>
+
+        <p class="description">
+            Administra el proveedor de base de datos utilizado por el sistema.
+        </p>
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert">
+                ✓ @TempData["Mensaje"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-error">
+                ⚠ @TempData["Error"]
+            </div>
+        }
+
+        <section class="card">
+            <h2>Proveedor activo</h2>
+
+            <p style="color:#85877e;font-size:13px;">
+                Actualmente el sistema utiliza:
+            </p>
+
+            <div class="current">
+                <div class="icon">🗄️</div>
+                <div>
+                    <strong>
+                        @(proveedorActual == "SqlServer"
+                            ? "Microsoft SQL Server"
+                            : "PostgreSQL")
+                    </strong>
+
+                    <small>
+                        @(proveedorActual == "SqlServer"
+                            ? "Base de datos relacional de Microsoft"
+                            : "Base de datos relacional de código abierto")
+                    </small>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Cambiar proveedor</h2>
+
+            <p style="color:#85877e;font-size:13px;">
+                Selecciona el motor que utilizará el sistema.
+            </p>
+
+            <form asp-controller="DatabaseProvider"
+                  asp-action="ChangeProvider"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="options">
+
+                    <label class="option">
+                        <input class="radio"
+                               type="radio"
+                               name="provider"
+                               value="SqlServer"
+                               checked="@(proveedorActual == "SqlServer")" />
+
+                        <h3>Microsoft SQL Server</h3>
+
+                        <p>
+                            Utiliza la base de datos Tienda_Muebles
+                            alojada en SQL Server.
+                        </p>
+                    </label>
+
+                    <label class="option">
+                        <input class="radio"
+                               type="radio"
+                               name="provider"
+                               value="PostgreSQL"
+                               checked="@(proveedorActual == "PostgreSQL")" />
+
+                        <h3>PostgreSQL</h3>
+
+                        <p>
+                            Utiliza la base de datos
+                            Tienda_Muebles_PostgreSQL.
+                        </p>
+                    </label>
+
+                </div>
+
+                <button type="submit" class="btn">
+                    Aplicar cambio
+                </button>
+
+            </form>
+
+            <div class="warning">
+                <strong>Importante:</strong>
+                cambiar el proveedor no sincroniza los registros.
+                Las modificaciones realizadas en una base de datos
+                no se reflejan automáticamente en la otra.
+                Comprueba que ambas estén disponibles antes de cambiar.
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        Mueblería Home's · Administración de base de datos
+    </footer>
+
+</body>
+</html>

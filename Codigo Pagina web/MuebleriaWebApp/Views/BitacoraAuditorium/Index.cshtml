@@ -1,0 +1,167 @@
+@model IEnumerable<MuebleriaWebApp.Models.BitacoraAuditorium>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IdUser)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdComputer)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TableName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RecordId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ActionType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateAction)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OldValues)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NewValues)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IpAddress)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SessionId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ApplicationName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdUserCreate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateCreate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdUserUpdate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateUpdate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdUserDelete)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateDelete)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsActive)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdComputerNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdUserCreateNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdUserDeleteNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdUserNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdUserUpdateNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.IdUser)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IdComputer)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.TableName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.RecordId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ActionType)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DateAction)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.OldValues)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.NewValues)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IpAddress)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.SessionId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ApplicationName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IdUserCreate)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DateCreate)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IdUserUpdate)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DateUpdate)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IdUserDelete)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DateDelete)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IsActive)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IdComputerNavigation)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IdUserCreateNavigation)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IdUserDeleteNavigation)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IdUserNavigation)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IdUserUpdateNavigation)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdAudit">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.IdAudit">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdAudit">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

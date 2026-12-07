@@ -1,0 +1,555 @@
+﻿
+@model IEnumerable<MuebleriaWebApp.Models.Producto>
+
+@{
+    ViewData["Title"] = "Catálogo";
+    Layout = null;
+
+    var productos = Model?.ToList() ?? new List<MuebleriaWebApp.Models.Producto>();
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Catálogo | Mueblería Home's</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f2eb;
+            color: #29352c;
+        }
+
+        /* ENCABEZADO */
+
+        header {
+            background: #26382d;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: white;
+        }
+
+        .logo span {
+            color: #c6a878;
+        }
+
+        .header-subtitle {
+            color: #d4d8d1;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a,
+        .logout-button {
+            color: white;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            transition: .2s;
+        }
+
+        nav a:hover,
+        .logout-button:hover {
+            color: #c6a878;
+        }
+
+        nav a.active {
+            color: #c6a878;
+        }
+
+        .welcome {
+            color: #d7c39f;
+            font-size: 12px;
+        }
+
+        .logout-button {
+            background: transparent;
+            border: 1px solid #718174;
+            padding: 9px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: #405646;
+        }
+
+        /* PORTADA */
+
+        .hero {
+            background: #eae4d8;
+            padding: 75px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .hero-label {
+            display: inline-block;
+            color: #927b55;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 17px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            color: #26382d;
+            line-height: 1.2;
+            margin-bottom: 17px;
+        }
+
+        .hero p {
+            color: #77776d;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .hero-decoration {
+            width: 65px;
+            height: 2px;
+            background: #c6a878;
+            margin: 24px auto 0;
+        }
+
+        /* CATÁLOGO */
+
+        .catalog-container {
+            width: 90%;
+            max-width: 1450px;
+            margin: 0 auto;
+            padding: 55px 0 65px;
+        }
+
+        .catalog-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .catalog-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            color: #26382d;
+        }
+
+        .catalog-heading p {
+            color: #85877e;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .product-count {
+            color: #7c806f;
+            background: white;
+            border: 1px solid #e9e4d9;
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* TARJETAS */
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #e9e4d9;
+            border-radius: 13px;
+            overflow: hidden;
+            transition: transform .25s, box-shadow .25s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(40, 50, 40, .10);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 235px;
+            background: #eeeae0;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .4s;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.04);
+        }
+
+        .no-image {
+            height: 235px;
+            background: #eeeae0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 10px;
+            color: #89877d;
+            font-size: 13px;
+        }
+
+        .no-image-icon {
+            font-size: 35px;
+        }
+
+        .product-info {
+            padding: 21px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #304535;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #85877e;
+            font-size: 12px;
+            line-height: 1.7;
+            min-height: 42px;
+            margin-bottom: 18px;
+        }
+
+        .price-label {
+            color: #99998f;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            margin-bottom: 4px;
+        }
+
+        .price {
+            color: #92764b;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 19px;
+        }
+
+        .details-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: auto;
+            padding: 12px;
+            background: #344b39;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .details-button:hover {
+            background: #24362a;
+            transform: translateY(-1px);
+        }
+
+        /* CATÁLOGO VACÍO */
+
+        .empty-catalog {
+            text-align: center;
+            padding: 65px 20px;
+            background: white;
+            border: 1px solid #e9e4d9;
+            border-radius: 13px;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .empty-catalog h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #344b39;
+            margin-bottom: 10px;
+        }
+
+        .empty-catalog p {
+            color: #85877e;
+            font-size: 13px;
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer {
+            background: #26382d;
+            color: #d4d8d1;
+            padding: 28px 20px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        footer span {
+            color: #c6a878;
+        }
+
+        /* RESPONSIVE */
+
+        @@media (max-width: 750px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 55px 20px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .catalog-container {
+                width: 94%;
+                padding: 40px 0;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .catalog-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .image-container,
+            .no-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <div class="logo">Mueblería <span>Home's</span></div>
+            <div class="header-subtitle">Diseño y comodidad para tu hogar</div>
+        </div>
+
+        <nav>
+            <a href="@Url.Action("Index", "Catalogo")" class="active">
+                Catálogo
+            </a>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                if (User.IsInRole("Administrador"))
+                {
+                    <a href="@Url.Action("Index", "Panel")">
+                        Panel administrativo
+                    </a>
+                }
+                else
+                {
+                    <span class="welcome">
+                        Hola, @User.Identity.Name
+                    </span>
+                }
+
+                <form asp-controller="Cuenta"
+                      asp-action="Logout"
+                      method="post"
+                      style="display:inline;">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit" class="logout-button">
+                        Cerrar sesión
+                    </button>
+                </form>
+            }
+            else
+            {
+                <a href="@Url.Action("Login", "Cuenta")">
+                    Acceso empleados
+                </a>
+
+                <a href="@Url.Action("Index", "RegistroCliente")">
+                    Crear cuenta
+                </a>
+            }
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+
+            <span class="hero-label">Mueblería Home's</span>
+
+            <h1>Encuentra el espacio de tus sueños</h1>
+
+            <p>
+                Descubre nuestra colección de muebles y encuentra
+                las piezas ideales para darle personalidad a tu hogar.
+            </p>
+
+            <div class="hero-decoration"></div>
+
+        </div>
+    </section>
+
+    <main class="catalog-container">
+
+        <div class="catalog-heading">
+            <div>
+                <h2>Nuestra colección</h2>
+                <p>Explora los productos disponibles en nuestro catálogo.</p>
+            </div>
+
+            <span class="product-count">
+                @productos.Count() productos
+            </span>
+        </div>
+
+        @if (productos.Any())
+        {
+            <div class="product-grid">
+
+                @foreach (var producto in productos)
+                {
+                    var imagen = producto.ImagenesProductos?
+                        .FirstOrDefault(i => i.ImagenPrincipal)
+                        ?? producto.ImagenesProductos?.FirstOrDefault();
+
+                    <article class="product-card">
+
+                        @if (imagen != null && !string.IsNullOrWhiteSpace(imagen.RutaImagen))
+                        {
+                            <div class="image-container">
+                                <img class="product-image"
+                                     src="@imagen.RutaImagen"
+                                     alt="@producto.Nombre"
+                                     loading="lazy" />
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="no-image">
+                                <span class="no-image-icon">▧</span>
+                                <span>Imagen no disponible</span>
+                            </div>
+                        }
+
+                        <div class="product-info">
+
+                            <h3>@producto.Nombre</h3>
+
+                            <p class="description">
+                                @(string.IsNullOrWhiteSpace(producto.Descripcion)
+                                    ? "Conoce más sobre este producto."
+                                    : producto.Descripcion)
+                            </p>
+
+                            <span class="price-label">Precio</span>
+
+                            <div class="price">
+                                @producto.PrecioVenta.ToString("C2")
+                            </div>
+
+                            <a class="details-button"
+                               href="@Url.Action("Details", "Catalogo", new { id = producto.ProductoId })">
+                                Ver producto →
+                            </a>
+
+                        </div>
+                    </article>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="empty-catalog">
+                <div class="empty-icon">▧</div>
+                <h3>Próximamente tendremos productos disponibles</h3>
+                <p>Estamos preparando nuestro catálogo para ti.</p>
+            </div>
+        }
+
+    </main>
+
+    <footer>
+        © 2026 Mueblería <span>Home's</span>. Todos los derechos reservados.
+    </footer>
+
+</body>
+</html>

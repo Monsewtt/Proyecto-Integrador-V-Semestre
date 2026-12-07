@@ -1,0 +1,623 @@
+
+@model IEnumerable<MuebleriaWebApp.Models.Cliente>
+
+@{
+    ViewData["Title"] = "Gestión de clientes";
+    Layout = null;
+
+    var clientes = Model?.ToList() ?? new List<MuebleriaWebApp.Models.Cliente>();
+
+    var total = clientes.Count;
+    var activos = clientes.Count(c => c.IsActive);
+    var inactivos = total - activos;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Clientes | Mueblería Home's</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f2eb;
+            color: #29352c;
+        }
+
+        .header {
+            background: #26382d;
+            color: white;
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+        }
+
+        .brand span {
+            color: #c6a878;
+        }
+
+        .header-subtitle {
+            font-size: 12px;
+            color: #d4d8d1;
+            margin-top: 5px;
+        }
+
+        .btn-volver {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            border: 1px solid #718174;
+            padding: 10px 17px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn-volver:hover {
+            background: #405646;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1450px;
+            margin: 38px auto;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 27px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #26382d;
+        }
+
+        .description {
+            color: #85877e;
+            font-size: 14px;
+            margin-top: 7px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 11px 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: #344b39;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #24362a;
+            transform: translateY(-2px);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 21px;
+            border-radius: 12px;
+            border: 1px solid #e9e4d9;
+            box-shadow: 0 3px 12px rgba(40, 50, 40, .035);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #85877e;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 25px;
+            font-weight: 700;
+            color: #304535;
+        }
+
+        .stat-card small {
+            display: block;
+            margin-top: 6px;
+            font-size: 11px;
+            color: #99998f;
+        }
+
+        .table-container {
+            background: white;
+            border: 1px solid #e9e4d9;
+            border-radius: 13px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(40, 50, 40, .04);
+        }
+
+        .table-header {
+            padding: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #eeeae2;
+        }
+
+        .table-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #304535;
+        }
+
+        .search-box {
+            width: 290px;
+            max-width: 100%;
+            padding: 10px 13px;
+            border: 1px solid #deded5;
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .search-box:focus {
+            border-color: #647b68;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th {
+            background: #f7f5ef;
+            color: #777c70;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            text-align: left;
+            padding: 15px 16px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #f0eee8;
+            font-size: 13px;
+            color: #555c52;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover td {
+            background: #fbfaf7;
+        }
+
+        .client-name {
+            font-weight: 700;
+            color: #344638;
+            min-width: 190px;
+        }
+
+        .rfc {
+            font-weight: 600;
+            color: #756747;
+            white-space: nowrap;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .active {
+            background: #e5efe5;
+            color: #426c48;
+        }
+
+        .inactive {
+            background: #f4e7e3;
+            color: #a15b4d;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            min-width: 220px;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 7px 10px;
+            border-radius: 7px;
+            border: none;
+            text-decoration: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            transition: .2s;
+            white-space: nowrap;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(.95);
+        }
+
+        .btn-edit {
+            background: #e9edf2;
+            color: #4c627a;
+        }
+
+        .btn-view {
+            background: #eeeae0;
+            color: #796747;
+        }
+
+        .btn-activate {
+            background: #e5efe5;
+            color: #426c48;
+        }
+
+        .btn-deactivate {
+            background: #f4e7e3;
+            color: #a15b4d;
+        }
+
+        .actions form {
+            display: inline;
+            margin: 0;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 55px 20px;
+            color: #92958a;
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .empty h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: #465648;
+            margin-bottom: 7px;
+        }
+
+        .empty p {
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .alert {
+            padding: 14px 18px;
+            background: #e5efe5;
+            border: 1px solid #cbdcc9;
+            color: #426c48;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .alert-error {
+            background: #f4e7e3;
+            border-color: #e8cbc4;
+            color: #a15b4d;
+        }
+
+        .footer {
+            text-align: center;
+            color: #a0a094;
+            font-size: 11px;
+            padding: 28px 0;
+        }
+
+        @@media (max-width: 750px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @@media (max-width: 550px) {
+            h1 {
+                font-size: 26px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <div class="brand">Mueblería <span>Home's</span></div>
+            <div class="header-subtitle">Sistema de gestión administrativa</div>
+        </div>
+
+        <a asp-controller="Panel"
+           asp-action="Index"
+           class="btn-volver">
+            ← Volver al panel
+        </a>
+    </header>
+
+    <main class="container">
+
+        <div class="page-heading">
+            <div>
+                <h1>Gestión de clientes</h1>
+                <p class="description">
+                    Administra la información y el estado de los clientes registrados.
+                </p>
+            </div>
+
+            <a asp-controller="Cliente"
+               asp-action="Create"
+               class="btn btn-primary">
+                ＋ Nuevo cliente
+            </a>
+        </div>
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert">
+                ✓ @TempData["Mensaje"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-error">
+                ⚠ @TempData["Error"]
+            </div>
+        }
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-label">Total de clientes</div>
+                <div class="stat-value">@total</div>
+                <small>Clientes registrados en el sistema</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Clientes activos</div>
+                <div class="stat-value">@activos</div>
+                <small>Clientes habilitados</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Clientes inactivos</div>
+                <div class="stat-value">@inactivos</div>
+                <small>Clientes deshabilitados</small>
+            </div>
+
+        </section>
+
+        <section class="table-container">
+
+            <div class="table-header">
+                <h2>Listado de clientes</h2>
+
+                <input type="text"
+                       id="buscador"
+                       class="search-box"
+                       placeholder="Buscar cliente, RFC o tipo..." />
+            </div>
+
+            <div class="table-scroll">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre del cliente</th>
+                            <th>Tipo de cliente</th>
+                            <th>RFC</th>
+                            <th>Fecha de registro</th>
+                            <th>Estado</th>
+                            <th>Activación</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaClientes">
+
+                        @if (clientes.Any())
+                        {
+                            @foreach (var item in clientes)
+                            {
+                                var nombreCompleto = item.ClienteNavigation != null
+                                    ? $"{item.ClienteNavigation.Nombre} {item.ClienteNavigation.ApellidoPaterno} {item.ClienteNavigation.ApellidoMaterno}".Trim()
+                                    : "Sin información personal";
+
+                                <tr>
+                                    <td style="color:#9b8868; font-weight:700;">
+                                        #@item.ClienteId
+                                    </td>
+
+                                    <td class="client-name">
+                                        @nombreCompleto
+                                    </td>
+
+                                    <td>
+                                        @(item.TipoCliente ?? "—")
+                                    </td>
+
+                                    <td class="rfc">
+                                        @(string.IsNullOrWhiteSpace(item.Rfc)
+                                            ? "No registrado"
+                                            : item.Rfc)
+                                    </td>
+
+                                    <td>
+                                        @(item.FechaRegistro.HasValue
+                                            ? item.FechaRegistro.Value.ToString("dd/MM/yyyy")
+                                            : "Sin fecha")
+                                    </td>
+
+                                    <td>
+                                        @(item.Estado ?? "—")
+                                    </td>
+
+                                    <td>
+                                        <span class="status @(item.IsActive ? "active" : "inactive")">
+                                            @(item.IsActive ? "Activo" : "Inactivo")
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="actions">
+
+                                            <a class="action-btn btn-edit"
+                                               asp-controller="Cliente"
+                                               asp-action="Edit"
+                                               asp-route-clienteid="@item.ClienteId">
+                                                Editar
+                                            </a>
+
+                                            <a class="action-btn btn-view"
+                                               asp-controller="Cliente"
+                                               asp-action="Details"
+                                               asp-route-clienteid="@item.ClienteId">
+                                                Ver
+                                            </a>
+
+                                            <form asp-controller="Cliente"
+                                                  asp-action="CambiarEstado"
+                                                  method="post">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden"
+                                                       name="clienteid"
+                                                       value="@item.ClienteId" />
+
+                                                <button type="submit"
+                                                        class="action-btn @(item.IsActive ? "btn-deactivate" : "btn-activate")">
+                                                    @(item.IsActive ? "Desactivar" : "Activar")
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8">
+                                    <div class="empty">
+                                        <div class="empty-icon">♙</div>
+                                        <h3>No hay clientes registrados</h3>
+                                        <p>Cuando registres clientes, aparecerán en este listado.</p>
+
+                                        <a asp-controller="Cliente"
+                                           asp-action="Create"
+                                           class="btn btn-primary">
+                                            ＋ Registrar cliente
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+        <footer class="footer">
+            Mueblería Home's · Sistema de gestión de clientes
+        </footer>
+
+    </main>
+
+    <script>
+        const buscador = document.getElementById("buscador");
+        const filas = document.querySelectorAll("#tablaClientes tr");
+
+        buscador.addEventListener("input", function () {
+            const texto = this.value.toLowerCase();
+
+            filas.forEach(fila => {
+                fila.style.display = fila.innerText.toLowerCase().includes(texto)
+                    ? ""
+                    : "none";
+            });
+        });
+    </script>
+
+</body>
+</html>

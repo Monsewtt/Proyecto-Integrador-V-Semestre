@@ -1,0 +1,335 @@
+
+@model MuebleriaWebApp.Models.Cliente
+
+@{
+    ViewData["Title"] = "Detalles del cliente";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Detalles del cliente | Muebleria Home's</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 20px;
+            font-family: Arial, sans-serif;
+            background: #f5f2eb;
+            color: #243d32;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #777;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.07);
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            margin: 0 0 22px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e8e5dc;
+            color: #345b45;
+            font-size: 19px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-item.full {
+            grid-column: 1 / -1;
+        }
+
+        .detail-label {
+            color: #777;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .detail-value {
+            font-size: 15px;
+            font-weight: bold;
+            color: #243d32;
+        }
+
+        .status {
+            display: inline-block;
+            width: fit-content;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #e5f1e7;
+            color: #28613b;
+            font-size: 13px;
+        }
+
+        .status.inactive {
+            background: #f8e5e5;
+            color: #a52a2a;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .btn-edit {
+            background: #345b45;
+            color: white;
+        }
+
+        .btn-back {
+            background: #e8e5dc;
+            color: #243d32;
+        }
+
+        @@media(max-width: 600px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-item.full {
+                grid-column: auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header">
+            <h1>Detalles del cliente</h1>
+            <p>Consulta la información personal y el historial de registro del cliente.</p>
+        </div>
+
+        <!-- DATOS PERSONALES -->
+        <div class="card">
+
+            <h2 class="section-title">Datos personales</h2>
+
+            @if (Model.ClienteNavigation != null)
+            {
+                <div class="details-grid">
+
+                    <div class="detail-item">
+                        <span class="detail-label">Nombre</span>
+                        <span class="detail-value">@Model.ClienteNavigation.Nombre</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Apellido paterno</span>
+                        <span class="detail-value">@Model.ClienteNavigation.ApellidoPaterno</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Apellido materno</span>
+                        <span class="detail-value">
+                            @(Model.ClienteNavigation.ApellidoMaterno ?? "No registrado")
+                        </span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Teléfono</span>
+                        <span class="detail-value">
+                            @(Model.ClienteNavigation.Telefono ?? "No registrado")
+                        </span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Correo electrónico</span>
+                        <span class="detail-value">
+                            @(Model.ClienteNavigation.Correo ?? "No registrado")
+                        </span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Fecha de nacimiento</span>
+                        <span class="detail-value">
+                            @(Model.ClienteNavigation.FechaNacimiento?.ToString("dd/MM/yyyy") ?? "No registrada")
+                        </span>
+                    </div>
+
+                </div>
+            }
+            else
+            {
+                <p>No hay información personal asociada a este cliente.</p>
+            }
+
+        </div>
+
+        <!-- INFORMACIÓN GENERAL -->
+        <div class="card">
+
+            <h2 class="section-title">Información general</h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <span class="detail-label">ID del cliente</span>
+                    <span class="detail-value">@Model.ClienteId</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Tipo de cliente</span>
+                    <span class="detail-value">@Model.TipoCliente</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">RFC</span>
+                    <span class="detail-value">
+                        @(Model.Rfc ?? "No registrado")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Fecha de registro</span>
+                    <span class="detail-value">
+                        @(Model.FechaRegistro?.ToString("dd/MM/yyyy") ?? "No registrada")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Estado</span>
+                    <span class="detail-value">@Model.Estado</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Disponibilidad del registro</span>
+
+                    @if (Model.IsActive)
+                    {
+                        <span class="status">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="status inactive">Inactivo</span>
+                    }
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- AUDITORÍA -->
+        <div class="card">
+
+            <h2 class="section-title">Información de auditoría</h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <span class="detail-label">Usuario de creación</span>
+                    <span class="detail-value">
+                        @(Model.IdUserCreateNavigation?.NombreUsuario ?? "No registrado")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Fecha de creación</span>
+                    <span class="detail-value">
+                        @Model.DateCreate.ToString("dd/MM/yyyy HH:mm")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Usuario de modificación</span>
+                    <span class="detail-value">
+                        @(Model.IdUserUpdateNavigation?.NombreUsuario ?? "Sin modificaciones")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Fecha de modificación</span>
+                    <span class="detail-value">
+                        @(Model.DateUpdate?.ToString("dd/MM/yyyy HH:mm") ?? "Sin modificaciones")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Usuario de eliminación</span>
+                    <span class="detail-value">
+                        @(Model.IdUserDeleteNavigation?.NombreUsuario ?? "No registrado")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Fecha de eliminación</span>
+                    <span class="detail-value">
+                        @(Model.DateDelete?.ToString("dd/MM/yyyy HH:mm") ?? "No eliminado")
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BOTONES -->
+        <div class="buttons">
+
+            <a asp-action="Index" class="btn btn-back">
+                Volver a clientes
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-clienteid="@Model.ClienteId"
+               class="btn btn-edit">
+                Editar cliente
+            </a>
+
+        </div>
+
+    </div>
+</body>
+</html>

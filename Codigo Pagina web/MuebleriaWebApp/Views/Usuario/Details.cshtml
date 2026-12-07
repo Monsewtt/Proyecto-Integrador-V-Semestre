@@ -1,0 +1,99 @@
+
+@model MuebleriaWebApp.Models.Usuario
+
+@{
+    ViewData["Title"] = "Detalles del usuario";
+    Layout = null;
+    var persona = Model.Empleado?.EmpleadoNavigation;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detalles del usuario | Mueblería Home's</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body { margin: 0; background: #f4f1e9; font-family: 'Segoe UI', sans-serif; color: #344638; }
+
+        .contenedor { max-width: 650px; margin: 45px auto; padding: 0 20px; }
+
+        .tarjeta { background: white; border-radius: 14px; padding: 32px; box-shadow: 0 4px 18px rgba(0,0,0,.05); }
+
+        h1 { margin: 0 0 8px; font-size: 26px; }
+        .subtitulo { color: #888; font-size: 13px; margin-bottom: 25px; }
+
+        .dato { padding: 15px 0; border-bottom: 1px solid #eeeae1; }
+        .etiqueta { display: block; color: #899087; font-size: 11px; text-transform: uppercase; margin-bottom: 6px; }
+        .valor { font-size: 15px; font-weight: 600; }
+
+        .estado { display: inline-block; padding: 6px 11px; border-radius: 20px; font-size: 12px; }
+        .activo { background: #e1efe3; color: #387047; }
+        .inactivo { background: #f5e1e1; color: #a04b4b; }
+
+        .acciones { display: flex; justify-content: flex-end; gap: 10px; margin-top: 25px; }
+
+        .btn { padding: 11px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 13px; }
+        .editar { background: #344638; color: white; }
+        .volver { background: #eeeae1; color: #526453; }
+
+        @@media(max-width: 600px) { .tarjeta { padding: 22px; } }
+    </style>
+</head>
+
+<body>
+    <div class="contenedor">
+        <div class="tarjeta">
+            <h1>Detalles del usuario</h1>
+            <div class="subtitulo">Información general de la cuenta</div>
+
+            <div class="dato">
+                <span class="etiqueta">Empleado</span>
+                <div class="valor">
+                    @persona?.Nombre @persona?.ApellidoPaterno @persona?.ApellidoMaterno
+                </div>
+            </div>
+
+            <div class="dato">
+                <span class="etiqueta">Nombre de usuario</span>
+                <div class="valor">@Model.NombreUsuario</div>
+            </div>
+
+            <div class="dato">
+                <span class="etiqueta">Rol asignado</span>
+                <div class="valor">@Model.Rol?.Nombre</div>
+            </div>
+
+            <div class="dato">
+                <span class="etiqueta">Fecha de creación</span>
+                <div class="valor">@(Model.FechaCreacion?.ToString("dd/MM/yyyy HH:mm") ?? "No disponible")</div>
+            </div>
+
+            <div class="dato">
+                <span class="etiqueta">Último acceso</span>
+                <div class="valor">@(Model.UltimoAcceso?.ToString("dd/MM/yyyy HH:mm") ?? "Sin acceso registrado")</div>
+            </div>
+
+            <div class="dato">
+                <span class="etiqueta">Estado</span>
+                @if (Model.IsActive && Model.Estado == "Activo")
+                {
+                    <span class="estado activo">Activo</span>
+                }
+                else
+                {
+                    <span class="estado inactivo">Inactivo</span>
+                }
+            </div>
+
+            <div class="acciones">
+                <a asp-action="Index" class="btn volver">Volver</a>
+                <a asp-action="Edit" asp-route-id="@Model.UsuarioId" class="btn editar">Editar usuario</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

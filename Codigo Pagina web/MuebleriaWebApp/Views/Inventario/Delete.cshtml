@@ -1,0 +1,321 @@
+
+@model MuebleriaWebApp.Models.Inventario
+
+@{
+    ViewData["Title"] = "Desactivar inventario";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Desactivar inventario | Muebleria Home's</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f2eb;
+            color: #26382e;
+        }
+
+        .header {
+            background: #243d32;
+            color: white;
+            padding: 23px 5%;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 55px auto;
+            padding: 0 22px;
+        }
+
+        .delete-card {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+        }
+
+        .warning-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #fff0dc;
+            color: #b77932;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .delete-card h2 {
+            margin: 0;
+            font-size: 26px;
+            color: #344a3b;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 10px 0 25px;
+        }
+
+        .warning-box {
+            background: #fff8ed;
+            border: 1px solid #f0dfc3;
+            border-radius: 9px;
+            padding: 15px 17px;
+            color: #85612e;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            color: #345b45;
+            border-bottom: 1px solid #e8e5dc;
+            padding-bottom: 10px;
+            margin: 25px 0 17px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .detail-item {
+            background: #faf9f5;
+            border: 1px solid #eeece5;
+            border-radius: 9px;
+            padding: 14px;
+        }
+
+        .detail-label {
+            display: block;
+            color: #85877e;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            margin-bottom: 7px;
+        }
+
+        .detail-value {
+            color: #344a3b;
+            font-size: 15px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            background: #e3f1e5;
+            color: #347348;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 650;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-cancel {
+            background: #eeeae1;
+            color: #5d6259;
+        }
+
+        .btn-cancel:hover {
+            background: #e2ded3;
+        }
+
+        .btn-delete {
+            background: #b75b4f;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #98473e;
+            transform: translateY(-2px);
+        }
+
+        @@media (max-width: 600px) {
+            .container {
+                margin: 25px auto;
+                padding: 0 14px;
+            }
+
+            .delete-card {
+                padding: 23px 18px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column-reverse;
+            }
+
+            .actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Muebleria Home's</h1>
+    </header>
+
+    <main class="container">
+
+        <div class="delete-card">
+
+            <div class="warning-icon">
+                !
+            </div>
+
+            <h2>¿Desactivar este inventario?</h2>
+
+            <p class="subtitle">
+                Estás a punto de desactivar este registro de inventario.
+                Ya no estará disponible como registro activo en el sistema.
+            </p>
+
+            <div class="warning-box">
+                <strong>Importante:</strong>
+                Esta acción no eliminará físicamente la información de la base de datos.
+                El registro se conservará y podrá consultarse posteriormente.
+            </div>
+
+            <h3 class="section-title">
+                Información del registro
+            </h3>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <span class="detail-label">ID de inventario</span>
+                    <span class="detail-value">
+                        @Model.InventarioId
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Almacén</span>
+                    <span class="detail-value">
+                        @(Model.Almacen?.Nombre ?? "No disponible")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Ubicación</span>
+                    <span class="detail-value">
+                        @(Model.Ubicacion?.Codigo ?? "Sin ubicación")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Variante (SKU)</span>
+                    <span class="detail-value">
+                        @(Model.Variante?.Sku ?? "No disponible")
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Cantidad disponible</span>
+                    <span class="detail-value">
+                        @Model.CantidadDisponible
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Cantidad reservada</span>
+                    <span class="detail-value">
+                        @Model.CantidadReservada
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Stock mínimo</span>
+                    <span class="detail-value">
+                        @Model.StockMinimo
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Estado actual</span>
+                    <span class="status">@(Model.IsActive ? "Activo" : "Inactivo")</span>
+                </div>
+
+            </div>
+
+            <div class="actions">
+
+                <a asp-action="Index"
+                   class="btn btn-cancel">
+                    Cancelar
+                </a>
+
+<form asp-action="Delete"
+      asp-route-inventarioid="@Model.InventarioId"
+      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" asp-for="InventarioId" />
+
+                    <button type="submit" class="btn btn-delete">
+                        Confirmar desactivación
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

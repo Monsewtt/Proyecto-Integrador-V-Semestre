@@ -1,0 +1,126 @@
+@model MuebleriaWebApp.Models.UbicacionesAlmacen
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>UbicacionesAlmacen</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="AlmacenId" class="control-label"></label>
+                <input asp-for="AlmacenId" class="form-control" />
+                <span asp-validation-for="AlmacenId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Codigo" class="control-label"></label>
+                <input asp-for="Codigo" class="form-control" />
+                <span asp-validation-for="Codigo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Zona" class="control-label"></label>
+                <input asp-for="Zona" class="form-control" />
+                <span asp-validation-for="Zona" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Pasillo" class="control-label"></label>
+                <input asp-for="Pasillo" class="form-control" />
+                <span asp-validation-for="Pasillo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Estante" class="control-label"></label>
+                <input asp-for="Estante" class="form-control" />
+                <span asp-validation-for="Estante" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IdUserCreate" class="control-label"></label>
+                <input asp-for="IdUserCreate" class="form-control" />
+                <span asp-validation-for="IdUserCreate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DateCreate" class="control-label"></label>
+                <input asp-for="DateCreate" class="form-control" />
+                <span asp-validation-for="DateCreate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IdUserUpdate" class="control-label"></label>
+                <input asp-for="IdUserUpdate" class="form-control" />
+                <span asp-validation-for="IdUserUpdate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DateUpdate" class="control-label"></label>
+                <input asp-for="DateUpdate" class="form-control" />
+                <span asp-validation-for="DateUpdate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IdUserDelete" class="control-label"></label>
+                <input asp-for="IdUserDelete" class="form-control" />
+                <span asp-validation-for="IdUserDelete" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DateDelete" class="control-label"></label>
+                <input asp-for="DateDelete" class="form-control" />
+                <span asp-validation-for="DateDelete" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IsActive" class="control-label"></label>
+                <input asp-for="IsActive" class="form-check-input" />
+                <span asp-validation-for="IsActive" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Almacen" class="control-label"></label>
+                <input asp-for="Almacen" class="form-control" />
+                <span asp-validation-for="Almacen" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IdUserCreateNavigation" class="control-label"></label>
+                <input asp-for="IdUserCreateNavigation" class="form-control" />
+                <span asp-validation-for="IdUserCreateNavigation" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IdUserDeleteNavigation" class="control-label"></label>
+                <input asp-for="IdUserDeleteNavigation" class="form-control" />
+                <span asp-validation-for="IdUserDeleteNavigation" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="IdUserUpdateNavigation" class="control-label"></label>
+                <input asp-for="IdUserUpdateNavigation" class="form-control" />
+                <span asp-validation-for="IdUserUpdateNavigation" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Inventarios" class="control-label"></label>
+                <input asp-for="Inventarios" class="form-control" />
+                <span asp-validation-for="Inventarios" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>

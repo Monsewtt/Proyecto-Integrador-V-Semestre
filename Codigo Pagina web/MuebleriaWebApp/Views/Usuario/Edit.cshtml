@@ -1,0 +1,132 @@
+
+@model MuebleriaWebApp.Models.Usuario
+
+@{
+    ViewData["Title"] = "Editar usuario";
+    Layout = null;
+    var persona = Model.Empleado?.EmpleadoNavigation;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Editar usuario | Mueblería Home's</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f4f1e9;
+            font-family: 'Segoe UI', sans-serif;
+            color: #344638;
+        }
+
+        .contenedor { max-width: 650px; margin: 45px auto; padding: 0 20px; }
+
+        .tarjeta {
+            background: white;
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.05);
+        }
+
+        h1 { margin: 0 0 8px; font-size: 26px; }
+        .subtitulo { color: #888; font-size: 13px; margin-bottom: 25px; }
+
+        label { display: block; font-size: 13px; font-weight: 600; margin: 18px 0 8px; }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd8cc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .info {
+            padding: 13px;
+            background: #f3f1e9;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .error {
+            padding: 12px;
+            background: #f5e1e1;
+            color: #944444;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .acciones { display: flex; justify-content: flex-end; gap: 10px; margin-top: 25px; }
+
+        .btn {
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .guardar { background: #344638; color: white; }
+        .cancelar { background: #eeeae1; color: #526453; }
+
+        @@media(max-width: 600px) {
+            .tarjeta { padding: 22px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contenedor">
+        <div class="tarjeta">
+            <h1>Editar usuario</h1>
+            <div class="subtitulo">Actualiza la información de acceso</div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="error">@ViewBag.Error</div>
+            }
+
+            <div class="info">
+                <strong>Empleado:</strong>
+                @persona?.Nombre @persona?.ApellidoPaterno @persona?.ApellidoMaterno
+            </div>
+
+            <form asp-action="Edit" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.UsuarioId" />
+
+                <label>Nombre de usuario</label>
+                <input type="text"
+                       name="nombreUsuario"
+                       value="@Model.NombreUsuario"
+                       maxlength="50"
+                       required />
+
+                <label>Rol</label>
+                <select name="rolId" asp-items="ViewBag.Roles" required>
+                    <option value="">Selecciona un rol</option>
+                </select>
+
+                <label>Estado</label>
+                <select name="estado" required>
+                    <option value="Activo" selected="@(Model.Estado == "Activo")">Activo</option>
+                    <option value="Inactivo" selected="@(Model.Estado == "Inactivo")">Inactivo</option>
+                </select>
+
+                <div class="acciones">
+                    <a asp-action="Index" class="btn cancelar">Cancelar</a>
+                    <button type="submit" class="btn guardar">Guardar cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

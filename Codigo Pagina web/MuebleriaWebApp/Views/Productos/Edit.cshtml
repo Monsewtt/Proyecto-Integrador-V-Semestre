@@ -1,0 +1,285 @@
+@model MuebleriaWebApp.Models.Producto
+
+@{
+    ViewData["Title"] = "Editar producto";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Editar producto | Casa Nogal</title>
+
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                padding: 35px 16px;
+                background: #f4f0e8;
+                color: #303b30;
+                font-family: Arial, sans-serif;
+            }
+
+            .contenedor {
+                max-width: 850px;
+                margin: auto;
+                padding: 32px;
+                background: white;
+                border-radius: 14px;
+                box-shadow: 0 5px 20px #00000012;
+            }
+
+            h1 {
+                margin: 0 0 8px;
+                color: #294735;
+            }
+
+            .subtitulo {
+                margin-bottom: 28px;
+                color: #777;
+            }
+
+            .formulario {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .campo {
+                display: flex;
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            .completo {
+                grid-column: 1 / -1;
+            }
+
+            label {
+                font-weight: bold;
+                font-size: 14px;
+            }
+
+            input, select, textarea {
+                width: 100%;
+                padding: 12px;
+                border: 1px solid #d8d5ca;
+                border-radius: 7px;
+                font-size: 14px;
+                background: white;
+                color: #303b30;
+            }
+
+            textarea {
+                resize: vertical;
+                min-height: 100px;
+            }
+
+                input:focus, select:focus, textarea:focus {
+                    outline: 2px solid #9bad8c;
+                    border-color: #526d50;
+                }
+
+            .error {
+                color: #b33a32;
+                font-size: 13px;
+            }
+
+            .acciones {
+                display: flex;
+                justify-content: flex-end;
+                gap: 12px;
+                margin-top: 28px;
+            }
+
+            .boton {
+                display: inline-block;
+                padding: 12px 20px;
+                border: none;
+                border-radius: 7px;
+                text-decoration: none;
+                font-weight: bold;
+                cursor: pointer;
+                font-size: 14px;
+            }
+
+            .guardar {
+                background: #31543d;
+                color: white;
+            }
+
+            .volver {
+                background: #e9e6dd;
+                color: #354536;
+            }
+
+            .guardar:hover {
+                background: #233e2d;
+            }
+
+            .volver:hover {
+                background: #dcd8cd;
+            }
+
+            .nota {
+                padding: 13px;
+                background: #f4f0e8;
+                border-radius: 7px;
+                color: #52634f;
+                font-size: 13px;
+                margin-bottom: 22px;
+            }
+
+            @@media (max-width: 600px) {
+                .formulario {
+                    grid-template-columns: 1fr;
+                }
+
+                .completo {
+                    grid-column: auto;
+                }
+
+                .contenedor {
+                    padding: 22px;
+                }
+            }
+    </style>
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <h1>Editar producto</h1>
+
+        <p class="subtitulo">
+            Modifica la información del producto de Casa Nogal.
+        </p>
+
+        <div class="nota">
+            Los cambios se guardarán directamente en la base de datos.
+            El estado administrativo del producto se controla desde
+            la lista de productos.
+        </div>
+
+        <form asp-action="Edit"
+              asp-route-id="@Model.ProductoId"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="ProductoId" />
+
+            <div asp-validation-summary="ModelOnly" class="error"></div>
+
+            <div class="formulario">
+
+                <div class="campo">
+                    <label asp-for="Nombre">Nombre del producto</label>
+                    <input asp-for="Nombre" />
+                    <span asp-validation-for="Nombre" class="error"></span>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="PrecioVenta">Precio de venta</label>
+                    <input asp-for="PrecioVenta"
+                           type="number"
+                           step="0.01"
+                           min="0" />
+                    <span asp-validation-for="PrecioVenta" class="error"></span>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="CategoriaId">Categoría</label>
+                    <select asp-for="CategoriaId"
+                            asp-items="ViewBag.Categorias">
+                        <option value="">Selecciona una categoría</option>
+                    </select>
+                    <span asp-validation-for="CategoriaId" class="error"></span>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="SubcategoriaId">Subcategoría</label>
+                    <select asp-for="SubcategoriaId"
+                            asp-items="ViewBag.Subcategorias">
+                        <option value="">Sin subcategoría</option>
+                    </select>
+                    <span asp-validation-for="SubcategoriaId" class="error"></span>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="MarcaId">Marca</label>
+                    <select asp-for="MarcaId"
+                            asp-items="ViewBag.Marcas">
+                        <option value="">Selecciona una marca</option>
+                    </select>
+                    <span asp-validation-for="MarcaId" class="error"></span>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="ModeloId">Modelo</label>
+                    <select asp-for="ModeloId"
+                            asp-items="ViewBag.Modelos">
+                        <option value="">Sin modelo</option>
+                    </select>
+                    <span asp-validation-for="ModeloId" class="error"></span>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="CostoCompra">Costo de compra</label>
+                    <input asp-for="CostoCompra"
+                           type="number"
+                           step="0.01"
+                           min="0" />
+                    <span asp-validation-for="CostoCompra" class="error"></span>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="GarantiaMeses">Garantía (meses)</label>
+                    <input asp-for="GarantiaMeses"
+                           type="number"
+                           min="0" />
+                    <span asp-validation-for="GarantiaMeses" class="error"></span>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Estado">Disponibilidad comercial</label>
+                    <select asp-for="Estado">
+                        <option value="Activo">Activo</option>
+                        <option value="Inactivo">Inactivo</option>
+                    </select>
+                    <span asp-validation-for="Estado" class="error"></span>
+                </div>
+
+                <div class="campo completo">
+                    <label asp-for="Descripcion">Descripción</label>
+                    <textarea asp-for="Descripcion"
+                              placeholder="Descripción del producto..."></textarea>
+                    <span asp-validation-for="Descripcion" class="error"></span>
+                </div>
+
+            </div>
+
+            <div class="acciones">
+
+                <a asp-action="Index" class="boton volver">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="boton guardar">
+                    Guardar cambios
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

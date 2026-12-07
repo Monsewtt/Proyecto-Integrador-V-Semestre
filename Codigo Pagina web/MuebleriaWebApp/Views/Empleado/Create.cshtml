@@ -1,0 +1,259 @@
+
+@model MuebleriaWebApp.Models.Empleado
+
+@{
+    ViewData["Title"] = "Registrar empleado";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Registrar empleado | Muebleria Home's</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 20px;
+            font-family: Arial, sans-serif;
+            background: #f5f2eb;
+            color: #243d32;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #777;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.07);
+        }
+
+        .section-title {
+            margin: 10px 0 22px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e8e5dc;
+            color: #345b45;
+            font-size: 19px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5d5d5;
+            border-radius: 7px;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #345b45;
+        }
+
+        .validation {
+            color: #a52a2a;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .validation-summary {
+            color: #a52a2a;
+            margin-bottom: 15px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .btn-save {
+            background: #345b45;
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #e8e5dc;
+            color: #243d32;
+        }
+
+        @@media(max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header">
+            <h1>Registrar empleado</h1>
+            <p>Ingresa los datos personales y laborales del nuevo empleado.</p>
+        </div>
+
+        <div class="card">
+
+            <form asp-action="Create" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All" class="validation-summary"></div>
+
+                <!-- DATOS PERSONALES -->
+                <h3 class="section-title">Datos personales</h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label asp-for="EmpleadoNavigation.Nombre">Nombre</label>
+                        <input asp-for="EmpleadoNavigation.Nombre" />
+                        <span asp-validation-for="EmpleadoNavigation.Nombre" class="validation"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="EmpleadoNavigation.ApellidoPaterno">Apellido paterno</label>
+                        <input asp-for="EmpleadoNavigation.ApellidoPaterno" />
+                        <span asp-validation-for="EmpleadoNavigation.ApellidoPaterno" class="validation"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="EmpleadoNavigation.ApellidoMaterno">Apellido materno</label>
+                        <input asp-for="EmpleadoNavigation.ApellidoMaterno" />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="EmpleadoNavigation.Telefono">Teléfono</label>
+                        <input asp-for="EmpleadoNavigation.Telefono" />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="EmpleadoNavigation.Correo">Correo electrónico</label>
+                        <input asp-for="EmpleadoNavigation.Correo" type="email" />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="EmpleadoNavigation.FechaNacimiento">Fecha de nacimiento</label>
+                        <input asp-for="EmpleadoNavigation.FechaNacimiento" type="date" />
+                    </div>
+
+                </div>
+
+                <!-- DATOS LABORALES -->
+                <h3 class="section-title" style="margin-top:35px;">
+                    Información laboral
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label asp-for="SucursalId">Sucursal</label>
+                        <select asp-for="SucursalId" asp-items="ViewBag.SucursalId">
+                            <option value="">Selecciona una sucursal</option>
+                        </select>
+                        <span asp-validation-for="SucursalId" class="validation"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="DepartamentoId">Departamento</label>
+                        <select asp-for="DepartamentoId" asp-items="ViewBag.DepartamentoId">
+                            <option value="">Selecciona un departamento</option>
+                        </select>
+                        <span asp-validation-for="DepartamentoId" class="validation"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="PuestoId">Puesto</label>
+                        <select asp-for="PuestoId" asp-items="ViewBag.PuestoId">
+                            <option value="">Selecciona un puesto</option>
+                        </select>
+                        <span asp-validation-for="PuestoId" class="validation"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="FechaContratacion">Fecha de contratación</label>
+                        <input asp-for="FechaContratacion" type="date" />
+                        <span asp-validation-for="FechaContratacion" class="validation"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Salario">Salario</label>
+                        <input asp-for="Salario" type="number" step="0.01" min="0" />
+                        <span asp-validation-for="Salario" class="validation"></span>
+                    </div>
+
+                </div>
+
+                <div class="buttons">
+
+                    <a asp-action="Index" class="btn btn-cancel">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn btn-save">
+                        Registrar empleado
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,286 @@
+﻿
+@model MuebleriaWebApp.ViewModels.RegistroClienteViewModel
+
+@{
+    ViewData["Title"] = "Crear cuenta";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crear cuenta | Muebleria Home's</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            background: #e9e1d4;
+            font-family: Arial, sans-serif;
+            color: #3c4038;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 950px;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            background: #fffdf9;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0,0,0,.12);
+        }
+
+        .brand-panel {
+            background: #344b3c;
+            color: #fffdf9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 45px 30px;
+        }
+
+        .brand-panel h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .brand-panel p {
+            color: #e0d8c8;
+            line-height: 1.6;
+        }
+
+        .brand-line {
+            width: 65px;
+            height: 3px;
+            background: #b89b6b;
+            margin: 12px auto;
+        }
+
+        .form-panel {
+            padding: 40px;
+        }
+
+        .form-panel h2 {
+            margin: 0 0 8px;
+            color: #344b3c;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            color: #827d73;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #55594f;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8d1c5;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        input:focus {
+            border-color: #617b66;
+            box-shadow: 0 0 0 2px rgba(97,123,102,.12);
+        }
+
+        .validation {
+            color: #a33d35;
+            font-size: 12px;
+        }
+
+        .validation-summary {
+            color: #a33d35;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .btn-register {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            background: #344b3c;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .btn-register:hover {
+            background: #263a2e;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #827d73;
+        }
+
+        .login-link a {
+            color: #344b3c;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        @@media (max-width: 700px) {
+            .register-container {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                padding: 25px;
+            }
+
+            .brand-panel h1 {
+                font-size: 25px;
+            }
+
+            .form-panel {
+                padding: 25px;
+            }
+        }
+
+        @@media (max-width: 450px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="register-container">
+
+        <section class="brand-panel">
+            <h1>Muebleria Home's</h1>
+            <div class="brand-line"></div>
+            <p>Diseño, calidad y comodidad para tu hogar.</p>
+            <p>¡Nos alegra que quieras formar parte de nosotros!</p>
+        </section>
+
+        <section class="form-panel">
+
+            <h2>Crear cuenta</h2>
+            <p class="subtitle">Regístrate para comenzar.</p>
+
+            <form asp-controller="RegistroCliente"
+                  asp-action="Registro"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="validation-summary"></div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label asp-for="Nombre">Nombre *</label>
+                        <input asp-for="Nombre" placeholder="Tu nombre" />
+                        <span asp-validation-for="Nombre" class="validation"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ApellidoPaterno">Apellido paterno *</label>
+                        <input asp-for="ApellidoPaterno" placeholder="Apellido paterno" />
+                        <span asp-validation-for="ApellidoPaterno" class="validation"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ApellidoMaterno">Apellido materno</label>
+                        <input asp-for="ApellidoMaterno" placeholder="Apellido materno" />
+                        <span asp-validation-for="ApellidoMaterno" class="validation"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Telefono">Teléfono</label>
+                        <input asp-for="Telefono" placeholder="Número telefónico" />
+                        <span asp-validation-for="Telefono" class="validation"></span>
+                    </div>
+
+                    <div class="form-group full">
+                        <label asp-for="Correo">Correo electrónico *</label>
+                        <input asp-for="Correo" type="email" placeholder="correo@ejemplo.com" />
+                        <span asp-validation-for="Correo" class="validation"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Contrasena">Contraseña *</label>
+                        <input asp-for="Contrasena" placeholder="Mínimo 8 caracteres" />
+                        <span asp-validation-for="Contrasena" class="validation"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ConfirmarContrasena">Confirmar contraseña *</label>
+                        <input asp-for="ConfirmarContrasena" placeholder="Repite tu contraseña" />
+                        <span asp-validation-for="ConfirmarContrasena" class="validation"></span>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn-register">
+                    Crear mi cuenta
+                </button>
+
+            </form>
+<div class="login-link">
+    ¿Ya tienes cuenta de empleado?
+    <br />
+    <a href="@Url.Action("Login", "Cuenta")">
+        Volver al inicio de sesión
+    </a>
+</div>
+
+        </section>
+    </div>
+</body>
+</html>
